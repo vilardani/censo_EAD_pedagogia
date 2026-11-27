@@ -10,6 +10,8 @@ MET = ['ing', 'mat', 'conc', 'tranc', 'desv', 'transf', 'falec', 'ingf', 'ing25'
 
 def rc(rede, cat):
     rede = pd.to_numeric(rede, errors='coerce'); cat = pd.to_numeric(cat, errors='coerce')
+    # 2013: TP_REDE vem vazio no microdado; inferir pela categoria (1-3 e 7 = públicas)
+    rede = rede.where(rede.notna(), np.where(cat.isin([1, 2, 3, 7]), 1, 2))
     return np.where(rede == 1, 'PUB', np.where(cat.isin([4, 6]), 'PCF', 'PSF'))
 
 rows = []; nat = []

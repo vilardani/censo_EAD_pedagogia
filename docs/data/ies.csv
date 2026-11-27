@@ -29,7 +29,7 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 38,Universidade Do Estado Do Pará,UEPA,PA,Universidade Do Estado Do Para Uep,Pública,PUB,Universidade,,,,,,,,
 40,Universidade Do Estado Da Bahia,UNEB,BA,Universidade Do Estado Da Bahia,Pública,PUB,Universidade,,,,,,,,
 43,Fundação Universidade Do Estado De Santa Catarina,UDESC,SC,Fundacao Universidade Do Estado De Sc Udesc,Pública,PUB,Universidade,,,,,,,,
-46,Faculdade Estadual De Ciências Econômicas De Apucarana,FECEA,PR,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,PSF,Faculdade,,,,,,,,
+46,Faculdade Estadual De Ciências Econômicas De Apucarana,FECEA,PR,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,Pública,PUB,Faculdade,,,,,,,,
 47,Universidade Estadual De Goiás,UEG,GO,Universidade Estadual De Goias,Pública,PUB,Universidade,,,,,,,,
 54,Universidade Estadual De Campinas,UNICAMP,SP,Universidade Estadual De Campinas,Pública,PUB,Universidade,,,,,,,,
 55,Universidade De São Paulo,USP,SP,Universidade De Sao Paulo,Pública,PUB,Universidade,,,,,,,,
@@ -40,7 +40,7 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 72,Faculdade De Formação De Professores Da Mata Sul,FAMASUL,PE,Autarquia Educacional Da Mata Sul,Pública,PUB,Faculdade,,,,,,,,
 73,Centro De Ensino Superior De Arcoverde,CESA,PE,Autarquia De Ensino Superior De Arcoverde,Pública,PUB,Faculdade,,,,,,,,
 74,Faculdade De Filosofia Ciências E Letras De São José Do Rio Pardo,FFCL,SP,Faculdade De Filos Cienc E Letras De S J Do Rio Pardo,Pública,PUB,Faculdade,,,,,,,,
-75,Faculdade Estadual De Educação Ciências E Letras De Paranavaí,FAFIPA,PR,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,PSF,Faculdade,,,,,,,,
+75,Faculdade Estadual De Educação Ciências E Letras De Paranavaí,FAFIPA,PR,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,Pública,PUB,Faculdade,,,,,,,,
 76,Universidade Regional De Blumenau,FURB,SC,Fundacao Universidade Regional De Blumenau,Pública,PUB,Universidade,,,,,,,,
 78,Faculdade De Filosofia Ciências E Letras De Alegre,FAFIA,ES,Prefeitura Municipal De Alegre,Pública,PUB,Faculdade,,,,,,,,
 79,Instituto Municipal De Ensino Superior De Catanduva,IMES CATANDUVA,SP,Instituto Municipal De Ensino Superior De Catanduva,Pública,PUB,Faculdade,,,,,,,,
@@ -148,7 +148,7 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 416,Faculdade De São Paulo,FASP,SP,Uniesp S.A,Uniesp S.A,PCF,Faculdade,,,,,,,,
 417,Universidade Cidade De São Paulo,UNICID,SP,Secid - Sociedade Educacional Cidade De Sao Paulo S.A.,Cruzeiro do Sul Educacional,PCF,Universidade,A. Plataformas capilarizadas,0.1549,0.2023,2.546,3.0,Muito grande (50 mil+),Cruzeiro do Sul Educacional,2009.0
 420,Universidade De Marília,UNIMAR,SP,Associacao De Ensino De Marilia Ltda,Associacao De Ensino De Marilia Ltda,PCF,Universidade,A. Plataformas capilarizadas,0.0805,0.1122,3.138,4.0,Grande (10-50 mil),—,2019.0
-421,Faculdade Estadual De Ciências E Letras De Campo Mourão,FECILCAM,PR,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,PSF,Faculdade,,,,,,,,
+421,Faculdade Estadual De Ciências E Letras De Campo Mourão,FECILCAM,PR,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,Pública,PUB,Faculdade,,,,,,,,
 423,Universidade Regional Integrada Do Alto Uruguai E Das Missões,URI,RS,Fundacao Regional Integrada,Fundacao Regional Integrada,PSF,Universidade,B. Diversificadas locais,0.0071,0.0753,2.811,3.0,Médio (3-10 mil),—,2019.0
 426,Universidade Franciscana,UFN,RS,Soc Carit E Lit Sao Francisco De Assis Zona Norte,Soc Carit E Lit Sao Francisco De Assis Zona Norte,PSF,Universidade,B. Diversificadas locais,0.002,0.3182,3.563,4.0,Médio (3-10 mil),—,2019.0
 430,Centro Universitário Filadélfia,UNIFIL,PR,Instituto Filadelfia De Londrina,Instituto Filadelfia De Londrina,PSF,Centro Universitário,A. Plataformas capilarizadas,0.0692,0.1419,2.521,3.0,Médio (3-10 mil),—,2015.0
@@ -197,7 +197,7 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 528,Pontifícia Universidade Católica Do Rio De Janeiro,PUC-RIO,RJ,Faculdades Catolicas,Faculdades Catolicas,PSF,Universidade,,,,,,,,
 532,Universidade Regional Do Noroeste Do Estado Do Rio Grande Do Sul,UNIJUI,RS,Fundacao De Integracao  Desenvolvimento E Educacao Do Noroeste Do Estado Do Rio Grande Do Sul - Fide,Fundacao De Integracao  Desenvolvimento E Educacao Do Noroeste Do Estado Do Rio Grande Do Sul - Fide,PSF,Universidade,B. Diversificadas locais,0.0087,0.0663,3.606,4.0,Médio (3-10 mil),—,2020.0
 535,Fundação Faculdade De Filosofia Ciências E Letras De Mandaguari,FAFIMAN,PR,Fundacao Faculdade De Filosofia  Ciencias E Letras De Mandaguari,Pública,PUB,Faculdade,,,,,,,,
-543,Faculdade De Ciências Da Fundação Instituto Tecnológico De Osasco,FAC-FITO,SP,Fund Inst Tecnol De Osasco,Fund Inst Tecnol De Osasco,PSF,Faculdade,,,,,,,,
+543,Faculdade De Ciências Da Fundação Instituto Tecnológico De Osasco,FAC-FITO,SP,Fund Inst Tecnol De Osasco,Pública,PUB,Faculdade,,,,,,,,
 546,Pontifícia Universidade Católica De São Paulo,PUCSP,SP,Fundacao Sao Paulo,Fundacao Sao Paulo,PSF,Universidade,,,,,,,,
 547,Universidade Do Estado Do Rio De Janeiro,UERJ,RJ,Universidade Do Estado Do Rio De Janeiro,Pública,PUB,Universidade,,,,,,,,
 548,Universidade Federal Do Maranhão,UFMA,MA,Fundacao Universidade Federal Do Maranhao,Pública,PUB,Universidade,,,,,,,,
@@ -235,7 +235,7 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 600,Instituto Federal De Educação  Ciência E Tecnologia Do Maranhão,IFMA,MA,Instituto Federal De Educacao  Ciencia E Tecnologia Do Maranhao,Pública,PUB,Instituto Federal,,,,,,,,
 601,Instituto Federal De Educação  Ciência E Tecnologia Do Rio Grande Do Sul,IFRS,RS,Instituto Federal De Educacao  Ciencia E Tecnologia Do Rio Grande Do Sul,Pública,PUB,Instituto Federal,,,,,,,,
 605,Universidade Municipal De São Caetano Do Sul,USCS,SP,Universidade Municipal De Sao Caetano Do Sul,Pública,PUB,Universidade,,,,,,,,
-608,Escola Superior De Cruzeiro Prefeito Hamilton Vieira Mendes,ESEFIC,SP,Escola Superior De Cruzeiro Prefeito Hamilton Vieira Mendes,Escola Superior De Cruzeiro Prefeito Hamilton Vieira Mendes,PSF,Faculdade,,,,,,,,
+608,Escola Superior De Cruzeiro Prefeito Hamilton Vieira Mendes,ESEFIC,SP,Escola Superior De Cruzeiro Prefeito Hamilton Vieira Mendes,Pública,PUB,Faculdade,,,,,,,,
 609,Universidade Estadual Do Oeste Do Paraná,UNIOESTE,PR,Secretaria De Estado Da Ciencia  Tecnologia E Ensino Superior - Seti,Pública,PUB,Universidade,,,,,,,,
 610,Centro Universitário Maurício De Nassau Do Rio De Janeiro,UNINASSAU,RJ,Instituto Campinense De Ensino Superior Ltda,Ser Educacional,PCF,Centro Universitário,,,,,,,,
 614,Faculdade De Filosofia Santa Dorotéia,FFSD,RJ,Congregacao De Santa Doroteia Do Brasil,Congregacao De Santa Doroteia Do Brasil,PSF,Faculdade,,,,,,,,
@@ -268,12 +268,12 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 682,Faculdade Do Noroeste De Minas,FINOM,MG,Instituto Educacional Tecsoma Ltda,Instituto Educacional Tecsoma Ltda,PCF,Faculdade,C. Dependentes locais,0.0166,1.0,2.784,3.0,Pequeno (<3 mil),—,2009.0
 685,Faculdade Do Belo Jardim,FBJ,PE,Autarquia Educacional Do Municipio Do Belo Jardim,Pública,PUB,Faculdade,,,,,,,,
 686,Faculdade De Ciências Aplicadas De Limoeiro,FACAL,PE,Faculdade De Ciencias Da Administracao Do Limoeiro,Pública,PUB,Faculdade,,,,,,,,
-687,Faculdade Estadual De Filosofia Ciências Letras União Da Vitória,FAFIUV,PR,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,PSF,Faculdade,,,,,,,,
+687,Faculdade Estadual De Filosofia Ciências Letras União Da Vitória,FAFIUV,PR,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,Pública,PUB,Faculdade,,,,,,,,
 688,Universidade Estadual Do Sudoeste Da Bahia,UESB,BA,Autarquia Universidade Do Sudoeste,Pública,PUB,Universidade,,,,,,,,
 693,Universidade Federal Do Estado Do Rio De Janeiro,UNIRIO,RJ,Universidade Federal Do Estado Do Rio De Janeiro,Pública,PUB,Universidade,,,,,,,,
 694,Universidade Federal De Mato Grosso Do Sul,UFMS,MS,Fundacao Universidade Federal De Mato Grosso Do Sul,Pública,PUB,Universidade,,,,,,,,
 699,Fundação Universidade Federal De Rondônia,UNIR,RO,Fundacao Universidade Federal De Rondonia,Pública,PUB,Universidade,,,,,,,,
-700,Faculdade De Educacao De Itaborai,FEITA,RJ,Fundacao Educacional Itaborai,Fundacao Educacional Itaborai,PSF,Faculdade,,,,,,,,
+700,Faculdade De Educacao De Itaborai,FEITA,RJ,Fundacao Educacional Itaborai,Pública,PUB,Faculdade,,,,,,,,
 702,Faculdade  De Ciências E Tecnologia Professor Dirson Maciel De Barros,FADIMAB,PE,Autarquia Municipal Do Ensino Superior De Goiana,Pública,PUB,Faculdade,,,,,,,,
 703,Faculdade De Formação De Professores De Araripina,FAFOPA,PE,Autarquia Educacional Do Araripe,Pública,PUB,Faculdade,,,,,,,,
 705,Centro Universitário São José,UNISJ,RJ,Promind Educacao Internacional Ltda,Promind Educacao Internacional Ltda,PCF,Centro Universitário,B. Diversificadas locais,0.0742,0.2083,3.305,4.0,Médio (3-10 mil),—,2021.0
@@ -286,7 +286,7 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 720,Faculdade De Ciências Humanas E Sociais Aplicadas Do Cabo De Santo Agostinho,FACHUCA,PE,Autarquia Educacional Para O Desenv Cultural Do Cabo,Pública,PUB,Faculdade,,,,,,,,
 721,Faculdade De Assis,FASS,SP,Uniesp S.A,Uniesp S.A,PSF,Faculdade,,,,,,,,
 724,Centro Universitário Facex,UNIFACEX,RN,Centro Integrado Para Formacao De Executivos,Centro Integrado Para Formacao De Executivos,PSF,Centro Universitário,B. Diversificadas locais,0.086,0.4164,2.877,3.0,Pequeno (<3 mil),—,2021.0
-725,Faculdade Estadual De Filosofia  Ciências E Letras De Paranaguá,FAFIPAR,PR,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,PSF,Faculdade,,,,,,,,
+725,Faculdade Estadual De Filosofia  Ciências E Letras De Paranaguá,FAFIPAR,PR,Secret De Est Ciencia Tecnologia E Ensino Superior Seti,Pública,PUB,Faculdade,,,,,,,,
 730,Universidade Estadual De Ponta Grossa,UEPG,PR,Secretaria De Estado Da Ciencia  Tecnologia E Ensino Superior - Seti,Pública,PUB,Universidade,,,,,,,,
 734,Faculdades Integradas Maria Imaculada,FIMI,SP,Instituto Maria Imaculada,Instituto Maria Imaculada,PSF,Faculdade,,,,,,,,
 736,Faculdade Anhanguera De Linhares,,ES,Editora E Distribuidora Educacional S/A,Cogna,PCF,Faculdade,,,,,,,,
@@ -354,7 +354,7 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 939,Faculdade Católica De Anápolis,CATÓLICA DE ANÁPOLIS,GO,Fundacao Sao Miguel Arcanjo,Fundacao Sao Miguel Arcanjo,PSF,Faculdade,,,,,,,,
 940,Faculdades Magsul,FAMAG,MS,Associacao De Ensino Superior Pontaporanense-Aesp,Associacao De Ensino Superior Pontaporanense-Aesp,PSF,Faculdade,C. Dependentes locais,0.0044,0.5,2.547,3.0,Pequeno (<3 mil),—,2024.0
 945,Faculdade Funorte De Januária,INCISOH,MG,Sociedade Norte Mineira De Ensino E Comunicacao Ltda,Sociedade Norte Mineira De Ensino E Comunicacao Ltda,PCF,Faculdade,,,,,,,,
-950,União De Ensino Superior De Nova Mutum,UNINOVA,MT,Fundacao Municipal De Ensino Superior De Nova Mutum,Fundacao Municipal De Ensino Superior De Nova Mutum,PSF,Faculdade,,,,,,,,
+950,União De Ensino Superior De Nova Mutum,UNINOVA,MT,Fundacao Municipal De Ensino Superior De Nova Mutum,Pública,PUB,Faculdade,,,,,,,,
 952,Universidade Santa Cecília,UNISANTA,SP,Instituto Superior De Educacao Santa Cecilia,Instituto Superior De Educacao Santa Cecilia,PSF,Universidade,A. Plataformas capilarizadas,0.1052,0.172,2.822,3.0,Grande (10-50 mil),—,2014.0
 953,Universidade Metropolitana De Santos,UNIMES,SP,Centro De Estudos Unificados Bandeirante,Centro De Estudos Unificados Bandeirante,PSF,Universidade,A. Plataformas capilarizadas,0.2177,0.2859,2.6,3.0,Grande (10-50 mil),—,2009.0
 986,Faculdade De Educação E Cultura Montessori,FAMEC,SP,Irep Sociedade De Ensino Superior  Medio E Fundamental Ltda.,Irep Sociedade De Ensino Superior  Medio E Fundamental Ltda.,PCF,Faculdade,,,,,,,,
@@ -588,7 +588,7 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 1559,Centro Universitário Do Espírito Santo Unesc,UNESC,ES,Uniao De Educacao E Cultura Gildasio Amado Ltda,Uniao De Educacao E Cultura Gildasio Amado Ltda,PSF,Centro Universitário,,,,,,,,
 1562,Faculdade De Ilha Solteira,FAISA,SP,Uniesp S.A,Uniesp S.A,PSF,Faculdade,,,,,,,,
 1563,Afya Centro Universitário Uninovafapi - Pi,AFYA UNINOVAFAPI,PI,Instituto De Ensino Superior Do Piaui S.A.,Instituto De Ensino Superior Do Piaui S.A.,PCF,Centro Universitário,,,,,,,,
-1567,Faculdade Vizinhança Vale Do Iguaçu,VIZIVALI,PR,Fundacao Faculdade Vizinhanca Vale Do Iguacu - Vizivali,Fundacao Faculdade Vizinhanca Vale Do Iguacu - Vizivali,PSF,Faculdade,,,,,,,,
+1567,Faculdade Vizinhança Vale Do Iguaçu,VIZIVALI,PR,Fundacao Faculdade Vizinhanca Vale Do Iguacu - Vizivali,Pública,PUB,Faculdade,,,,,,,,
 1573,Centro Universitário Alfredo Nasser,UNIFAN,GO,Faculdade Alfredo Nasser Ltda,Faculdade Alfredo Nasser Ltda,PCF,Centro Universitário,,,,,,,,
 1575,Centro Universitário Do Planalto De Araxá,UNIARAXÁ,MG,Fundacao Cultural De Araxa,Fundacao Cultural De Araxa,PSF,Centro Universitário,A. Plataformas capilarizadas,0.1546,0.3606,2.272,3.0,Médio (3-10 mil),—,2018.0
 1577,Faculdade Intermunicipal Do Noroeste Do Paraná,FACINOR,PR,Fundacao De Apoio Ao Desenvolvimento Educacional Do Noroeste Do Parana,Fundacao De Apoio Ao Desenvolvimento Educacional Do Noroeste Do Parana,PSF,Faculdade,,,,,,,,
@@ -957,7 +957,7 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 2805,Faculdade Modelo,FACIMOD,PR,Instituto Modelo De Ensino Superior Ltda - Epp,Instituto Modelo De Ensino Superior Ltda - Epp,PCF,Faculdade,,,,,,,,
 2806,Faculdade Evangélica De São Paulo,,SP,Igreja Evangelica Assembleia De Deus Em Sao Paulo,Igreja Evangelica Assembleia De Deus Em Sao Paulo,PSF,Faculdade,,,,,,,,
 2808,Faculdades Itecne De Cascavel,ITECNE,PR,Faculdade Santa Madalena Sofia Ltda,Faculdade Santa Madalena Sofia Ltda,PCF,Faculdade,C. Dependentes locais,0.1538,0.5,,,Pequeno (<3 mil),—,2019.0
-2810,Instituto Superior De Educação Anísio Teixeira,ISEAT,MG,Fundacao Helena Antipoff,Fundacao Helena Antipoff,PSF,Faculdade,,,,,,,,
+2810,Instituto Superior De Educação Anísio Teixeira,ISEAT,MG,Fundacao Helena Antipoff,Pública,PUB,Faculdade,,,,,,,,
 2813,Instituto Superior De Educacao Capimgrossense,ISEC,BA,Fundacao De Ensino Superior Norte Da Bahia  Fenob,Fundacao De Ensino Superior Norte Da Bahia  Fenob,PCF,Faculdade,,,,,,,,
 2814,Faculdade São Sebastião,FASS,SP,Instituto De Ensino Sao Sebastiao Ltda,Instituto De Ensino Sao Sebastiao Ltda,PCF,Faculdade,,,,,,,,
 2827,Faculdade De Educação Do Piauí,FAEPI,PI,Sete - Sociedade Educacional De Teresina Ltda,Sete - Sociedade Educacional De Teresina Ltda,PCF,Faculdade,C. Dependentes locais,0.1122,0.5062,,,Pequeno (<3 mil),—,2024.0
@@ -1160,7 +1160,7 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 4179,Faculdade Nazarena Do Brasil,FNB,SP,Associacao Nazarena Educacional De Campinas.,Associacao Nazarena Educacional De Campinas.,PSF,Faculdade,,,,,,,,
 4185,Faculdade Peruibe,FPBE,SP,Unisepe Uniao Das Instituicoes De Servico  Ensino E Pesquisa Ltda,Unisepe Uniao Das Instituicoes De Servico  Ensino E Pesquisa Ltda,PCF,Faculdade,,,,,,,,
 4201,Faculdades De Educação  Gestão E Saúde Unifuturo  Faculdade Unifuturo,Faculdade Unifuturo,PB,Unifuturo Faculdades Integradas Do Brasil Eireli,Unifuturo Faculdades Integradas Do Brasil Eireli,PCF,Faculdade,,,,,,,,
-4221,Instituto Superior De Educacao De Bicas,ISEB,MG,Fundacao Educacional De Alem Paraiba,Fundacao Educacional De Alem Paraiba,PSF,Faculdade,,,,,,,,
+4221,Instituto Superior De Educacao De Bicas,ISEB,MG,Fundacao Educacional De Alem Paraiba,Pública,PUB,Faculdade,,,,,,,,
 4222,Instituto Superior De Educação De Matias Barbosa,ISEMB,MG,Fundacao Educacional De Alem Paraiba,Fundacao Educacional De Alem Paraiba,PSF,Faculdade,,,,,,,,
 4254,Faculdades Integradas Da Terra De Brasilia,FTB,DF,Centro De Apoio De Vivencias Agrarias,Centro De Apoio De Vivencias Agrarias,PCF,Faculdade,,,,,,,,
 4255,Centro Universitário Maurício De Nassau De Rondônia,UNINASSAU,RO,Sociedade Educacional De Rondonia S/S Ltda,Sociedade Educacional De Rondonia S/S Ltda,PCF,Centro Universitário,,,,,,,,
@@ -1171,7 +1171,7 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 4330,Faculdade Eficaz,EFICAZ,PR,Faculdade Eficaz Maringa Ltda,Faculdade Eficaz Maringa Ltda,PCF,Faculdade,B. Diversificadas locais,0.2834,0.3333,,,Pequeno (<3 mil),—,2019.0
 4358,Instituto Federal De Educação  Ciência E Tecnologia Do Sul De Minas Gerais,IF SUL DE MINAS,MG,Instituto Federal De Educacao  Ciencia E Tecnologia Do Sul De Minas Gerais,Pública,PUB,Instituto Federal,,,,,,,,
 4396,Centro Universitário De Mineiros,UNIFIMES,GO,Fundacao Integrada Municipal De Ensino Superior,Pública,PUB,Centro Universitário,,,,,,,,
-4398,Instituto Superior De Educação De Goiana,I.S.E.G.,PE,Autarquia Municipal Do Ensino Superior De Goiana,Autarquia Municipal Do Ensino Superior De Goiana,PSF,Faculdade,,,,,,,,
+4398,Instituto Superior De Educação De Goiana,I.S.E.G.,PE,Autarquia Municipal Do Ensino Superior De Goiana,Pública,PUB,Faculdade,,,,,,,,
 4399,Centro Universitário De Balsas,UNIBALSAS,MA,Unibalsas Educacional Ltda,Unibalsas Educacional Ltda,PCF,Centro Universitário,,,,,,,,
 4411,Centro Universitário Estácio De Ji-Paraná,ESTÁCIO UNIJIPA,RO,Unijipa - Uniao Das Escolas Superiores De Ji-Parana Ltda,Unijipa - Uniao Das Escolas Superiores De Ji-Parana Ltda,PCF,Centro Universitário,,,,,,,,
 4416,Faculdade Jk - Unidade I - Gama,CIMAN,DF,Jk Educacional Ltda,Jk Educacional Ltda,PCF,Faculdade,,,,,,,,
@@ -1209,7 +1209,7 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 4742,Faculdade Uninassau Olinda - Nassau Olinda,FJN - Olinda,PE,Ser Educacional S.A.,Ser Educacional,PCF,Faculdade,,,,,,,,
 4747,Faculdade Regional De Riachão Do Jacuípe,FARJ,BA,Unidade De Ensino  Pesquisa E Extensao De Riachao Do Jacuipe Eireli,Unidade De Ensino  Pesquisa E Extensao De Riachao Do Jacuipe Eireli,PCF,Faculdade,,,,,,,,
 4751,Centro Universitário Unifatecie,UNIFATECIE,PR,Centro Educacional Fatecie Ltda,Centro Educacional Fatecie Ltda,PCF,Centro Universitário,A. Plataformas capilarizadas,0.0144,0.0149,2.737,3.0,Muito grande (50 mil+),—,2019.0
-4756,Centro Universitário Municipal De São José,USJ,SC,Fundacao Educacional Municipal,Fundacao Educacional Municipal,PSF,Centro Universitário,,,,,,,,
+4756,Centro Universitário Municipal De São José,USJ,SC,Fundacao Educacional Municipal,Pública,PUB,Centro Universitário,,,,,,,,
 4765,Faculdade Alfa Umuarama,ALFA,PR,Omega Sistema De Ensino Paranaense Ltda,Omega Sistema De Ensino Paranaense Ltda,PCF,Faculdade,,,,,,,,
 4766,Centro Universitário Una De Contagem,FUNAC,MG,Brasil Educacao S/A,Ânima,PCF,Centro Universitário,,,,,,,,
 4785,Instituto Federal De Educação Ciência E Tecnologia De Rondônia,IFRO,RO,Instituto Federal De Educacao ciencia E Tecnologia De Rondonia,Pública,PUB,Instituto Federal,,,,,,,,
@@ -1222,7 +1222,7 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 4878,Faculdade Anhanguera De Itapecerica Da Serra,,SP,Anhanguera Educacional Participacoes S/A,Cogna,PCF,Faculdade,,,,,,,,
 4889,Faculdade Conectada Faconnect,FACONNECT,SP,Faconnect Ltda,Faconnect Ltda,PCF,Faculdade,D. Monoprodutoras EaD,0.9876,1.0,2.638,3.0,Pequeno (<3 mil),—,2021.0
 4915,Faculdade Estácio De Castanhal,ESTÁCIO CASTANHAL,PA,Faculdades Integradas De Castanhal Ltda,Faculdades Integradas De Castanhal Ltda,PCF,Faculdade,,,,,,,,
-4961,Faculdade Integrada De Araguatins,FAIARA,TO,Fundacao Educacional Do Bico Do Papagaio,Fundacao Educacional Do Bico Do Papagaio,PSF,Faculdade,,,,,,,,
+4961,Faculdade Integrada De Araguatins,FAIARA,TO,Fundacao Educacional Do Bico Do Papagaio,Pública,PUB,Faculdade,,,,,,,,
 4962,Centro Universitário De Sete Lagoas,UNIFEMM,MG,Fundacao Educacional Monsenhor Messias,Fundacao Educacional Monsenhor Messias,PSF,Centro Universitário,B. Diversificadas locais,0.0061,0.0843,2.718,3.0,Pequeno (<3 mil),—,2017.0
 4964,Centro Universitário De Ciências E Tecnologia Do Maranhão,UNIFACEMA,MA,Grupo Educa Ltda,Grupo Educa Ltda,PCF,Centro Universitário,,,,,,,,
 4969,Centro Universitário Itop,UNITOP,TO,Instituto Tocantinense De Educacao Superior E Pesquisa Ltda - Me,Instituto Tocantinense De Educacao Superior E Pesquisa Ltda - Me,PCF,Centro Universitário,,,,,,,,
@@ -1246,7 +1246,7 @@ id,nome,sigla,uf,mantenedora,grupo,rc,org,tipo,dep,depead,igc,igcf,porte,listado
 5112,Faculdade União Araruama De Ensino S/S Ltda.,FAC-UNILAGOS,RJ,Faculdade União Araruama De Ensino S/S Ltda.,Faculdade Uniao Araruama De Ensino S/S Ltda. - Me,PCF,Faculdade,,,,,,,,
 5124,Faculdade Facmil,,SP,Uniesp S.A,Uniesp S.A,PCF,Faculdade,,,,,,,,
 5186,Instituto Assis Gurgacz,,PR,Fundacao Assis Gurgacz,Fundacao Assis Gurgacz,PSF,Faculdade,,,,,,,,
-5204,Instituto Superior De Educação Antonino Freire - Iseaf,ISEAF,PI,Instituto Superior De Educação Antonino Freire - Iseaf,Instituto Superior De Educação Antonino Freire - Iseaf,PSF,Faculdade,,,,,,,,
+5204,Instituto Superior De Educação Antonino Freire - Iseaf,ISEAF,PI,Instituto Superior De Educação Antonino Freire - Iseaf,Pública,PUB,Faculdade,,,,,,,,
 5215,Centro Universitário Padre Albino,FIPA,SP,Fundacao Padre Albino,Fundacao Padre Albino,PSF,Centro Universitário,,,,,,,,
 5216,Faculdade Anhanguera De Educação  Ciências E Tecnologia De Sorocaba,FAECTS,SP,Anhanguera Educacional Participacoes S/A,Cogna,PCF,Faculdade,,,,,,,,
 5217,Faculdades Integradas Paulista,FIP,SP,Uniesp S.A,Uniesp S.A,PCF,Faculdade,,,,,,,,
