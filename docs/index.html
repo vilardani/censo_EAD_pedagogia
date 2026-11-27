@@ -159,7 +159,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--color-fg-muted) 50%
 
   <!-- FLUXO -->
   <section class="pd-sec" id="fluxo" hidden>
-    <p class="pd-note">Taxa de desistência anual = (desvinculados + transferidos) ÷ (matrículas + trancados + desvinculados + transferidos) no ano. É um indicador transversal do Censo, diferente das taxas de trajetória por coorte do INEP.</p>
+    <p class="pd-note">Taxa de desistência anual = (desvinculados + transferidos) ÷ (matrículas + trancados + desvinculados + transferidos) no ano. É um indicador transversal do Censo, diferente das taxas de trajetória por coorte do INEP. 2009 fica de fora porque o Censo daquele ano não registra transferidos.</p>
     <div class="pd-grid">
       <div class="pd-card" id="card-conc">
         <h2>Concluintes por formato de oferta</h2>
@@ -173,7 +173,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--color-fg-muted) 50%
       </div>
       <div class="pd-card" id="card-ocup">
         <h2>Ocupação das vagas: ingressantes ÷ vagas (%)</h2>
-        <p class="pd-note">Só para Brasil: no Censo, vagas de cursos EaD não são distribuídas por UF.</p>
+        <p class="pd-note">Só para Brasil: no Censo, vagas de cursos EaD não são distribuídas por UF. Usa vagas totais (novas e remanescentes), por isso difere da taxa de ocupação de vagas novas publicada pelo INEP. EaD a partir de 2013: antes disso as vagas EaD declaradas são inconsistentes. Semipresencial omitido: os cursos começaram no 2º semestre de 2025.</p>
         <div class="pd-legend"><span><i class="pd-sw" data-sw="0"></i>Presencial</span><span><i class="pd-sw" data-sw="1"></i>EaD</span><span><i class="pd-sw" data-sw="2"></i>Semipresencial</span></div>
         <div class="pd-chart" data-draw="ch-ocup" data-source="serie"></div>
       </div>
@@ -230,7 +230,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--color-fg-muted) 50%
     </div>
     <div class="pd-grid">
       <div class="pd-card" id="card-grupos">
-        <h2>Maiores grupos econômicos por matrículas</h2>
+        <h2>Maiores grupos econômicos da rede privada por matrículas</h2>
         <p class="pd-note">Grupos conforme a base societária da análise de exposição (CVM e QSA da Receita). Sem grupo identificado, vale a mantenedora.</p>
         <div class="pd-bars" data-draw="bars-grupos" data-source="grupos"></div>
       </div>
@@ -254,11 +254,11 @@ background-image:linear-gradient(45deg,transparent 50%,var(--color-fg-muted) 50%
 
   <!-- CENARIO 2026 -->
   <section class="pd-sec" id="cenario2026" hidden>
-    <p class="pd-lede" data-read lang="pt-BR">No recorte escolhido, havia <b data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_n" data-row="0" class="dash-skeleton">—</b> ofertas de Pedagogia EaD com matrícula em 2025 em IES privadas, contando cada curso em cada polo. Em agosto de 2026, <b data-draw="k" data-fmt="pct" data-source="kpi26" data-field="of_mant_pct" data-row="0" class="dash-skeleton">—</b> delas tinham substituta semipresencial da mesma IES no mesmo município, <b data-draw="k" data-fmt="pct" data-source="kpi26" data-field="of_polo_pct" data-row="0" class="dash-skeleton">—</b> no mesmo polo. Outras <b data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_enc" data-row="0" class="dash-skeleton">—</b> foram encerradas sem substituta da IES ou do grupo no município. <b data-draw="k" data-fmt="int" data-source="kpi26" data-field="mun_sem" data-row="0" class="dash-skeleton">—</b> dos <b data-draw="k" data-fmt="int" data-source="kpi26" data-field="mun_ead25" data-row="0" class="dash-skeleton">—</b> municípios com matrícula EaD em 2025 ficaram sem nenhuma oferta ativa de Pedagogia.</p>
+    <p class="pd-lede" data-read lang="pt-BR">No recorte escolhido, havia <b data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_n" data-row="0" class="dash-skeleton">—</b> ofertas de Pedagogia EaD com matrícula em 2025 em IES privadas, contando cada curso em cada polo. Em agosto de 2026, <b data-draw="k" data-fmt="pct" data-source="kpi26" data-field="of_mant_pct" data-row="0" class="dash-skeleton">—</b> delas tinham substituta semipresencial da mesma IES no mesmo município, <b data-draw="k" data-fmt="pct" data-source="kpi26" data-field="of_polo_pct" data-row="0" class="dash-skeleton">—</b> no mesmo polo. Outras <b data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_enc" data-row="0" class="dash-skeleton">—</b> ficaram sem nova oferta da IES ou do grupo no município; as turmas em andamento seguem o curso EaD em extinção. <b data-draw="k" data-fmt="int" data-source="kpi26" data-field="mun_sem" data-row="0" class="dash-skeleton">—</b> dos <b data-draw="k" data-fmt="int" data-source="kpi26" data-field="mun_ead25" data-row="0" class="dash-skeleton">—</b> municípios com matrícula EaD em 2025 ficaram sem nenhuma oferta ativa de Pedagogia.</p>
     <div class="pd-kpis">
       <div class="pd-kpi" id="kpi26-semi"><span class="lab">Polos semipresenciais ativos de IES privadas</span><span class="val dash-skeleton" data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_semi" data-row="0">—</span><span class="sub"><span data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_novas" data-row="0">—</span> em municípios sem EaD prévia da IES</span></div>
       <div class="pd-kpi" id="kpi26-mant"><span class="lab">Ofertas EaD 2025 com substituta semipresencial</span><span class="val dash-skeleton" data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_mant" data-row="0">—</span><span class="sub">no mesmo polo ou município</span></div>
-      <div class="pd-kpi" id="kpi26-enc"><span class="lab">Ofertas EaD 2025 encerradas sem substituta</span><span class="val dash-skeleton" data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_enc" data-row="0">—</span><span class="sub"><span data-draw="k" data-fmt="int" data-source="kpi26" data-field="mat_enc" data-row="0">—</span> matrículas em 2025</span></div>
+      <div class="pd-kpi" id="kpi26-enc"><span class="lab">Ofertas EaD 2025 sem nova oferta no município</span><span class="val dash-skeleton" data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_enc" data-row="0">—</span><span class="sub"><span data-draw="k" data-fmt="int" data-source="kpi26" data-field="mat_enc" data-row="0">—</span> matrículas em 2025</span></div>
       <div class="pd-kpi" id="kpi26-ing"><span class="lab">Ingressantes semipresenciais no Censo 2025</span><span class="val dash-skeleton" data-draw="k" data-fmt="int" data-source="kpi26" data-field="ing_semi25" data-row="0">—</span><span class="sub">EaD em 2025: <span data-draw="k" data-fmt="int" data-source="kpi26" data-field="ing_ead25" data-row="0">—</span></span></div>
     </div>
     <div class="pd-ctl" id="ctl-26">
@@ -279,7 +279,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--color-fg-muted) 50%
       </div>
       <div class="pd-card" id="card-trajtipo">
         <h2>Destino das ofertas por tipo de exposição da IES</h2>
-        <div class="pd-legend"><span><i class="pd-sw" data-sw="0"></i>O1 mesmo polo</span><span><i class="pd-sw" data-sw="2"></i>O2 outro polo do município</span><span><i class="pd-sw" data-sw="1"></i>O3 presencial</span><span><i class="pd-sw" data-sw="3"></i>O4 outra IES do grupo</span><span><i class="pd-sw" data-sw="4"></i>O5 encerrada no local</span><span><i class="pd-sw crit"></i>O6 IES saiu</span></div>
+        <div class="pd-legend"><span><i class="pd-sw" data-sw="0"></i>O1 mesmo polo</span><span><i class="pd-sw" data-sw="2"></i>O2 outro polo do município</span><span><i class="pd-sw" data-sw="1"></i>O3 presencial</span><span><i class="pd-sw" data-sw="3"></i>O4 outra IES do grupo</span><span><i class="pd-sw" data-sw="4"></i>O5 sem nova oferta no local</span><span><i class="pd-sw crit"></i>O6 IES sem Pedagogia ativa</span></div>
         <div class="pd-bars" data-draw="bars-trajtipo" data-source="desttipo"></div>
         <p class="pd-note">Entre parênteses, o número de ofertas EaD de 2025 do tipo. O tipo C é puxado por uma IES do grupo Vitru cujas ofertas passaram a outra IES do grupo.</p>
       </div>
@@ -321,14 +321,14 @@ background-image:linear-gradient(45deg,transparent 50%,var(--color-fg-muted) 50%
         <li>2025: novo formato do INEP (tabelas aluno e curso). O território vem do nível local de oferta; o perfil dos ingressantes (idade, sexo, financiamento) vem do nível curso, pois o INEP suprime células com até três alunos no nível local, e é rateado pelos locais conforme os ingressantes.</li>
         <li>A partir de 2025 a variável de modalidade passa a representar o formato de oferta, com a categoria 3 (semipresencial) criada pelo Decreto nº 12.456/2025.</li>
         <li>Matrícula = alunos cursando ou formados no ano. Desistência anual = (desvinculados + transferidos para outro curso) ÷ total de vínculos no ano, excluídos os falecidos.</li>
-        <li>Municípios atendidos na EaD são os municípios de polo com matrícula; o número de polos dentro do município não é observável no Censo.</li>
+        <li>Municípios atendidos na EaD são os municípios de polo com matrícula; o número de polos dentro do município não é observável no Censo até 2024.</li><li>Validação: os totais de Pedagogia coincidem exatamente com os publicados pelo INEP (2023: 852.476 matrículas, 162.813 presenciais e 689.663 EaD; 2024: 887.695, 154.442 e 733.253). O saldo de estoque (matrícula anterior − concluintes + ingressantes − desistentes) fecha com resíduo abaixo de 7% ao ano.</li><li>2013: o microdado não traz a rede (pública ou privada) em 98% das linhas; ela foi inferida pela categoria administrativa.</li><li>Os dados são populacionais (sem erro amostral), mas são registros declarados pelas IES; variações pequenas entre anos não devem ser lidas como tendência. Mapas mostram valores absolutos, que acompanham o tamanho da população de cada UF.</li>
       </ul>
     </details>
     <details>
       <summary>Cenário pós-Decreto: ofertas e trajetórias</summary>
       <ul>
         <li>Unidade de análise: a oferta, isto é, o curso EaD de Pedagogia de uma IES privada em um polo (código e-MEC do curso × código do local de oferta), com matrícula no Censo 2025, o último ano de ingresso sob a regra anterior. Os códigos de polo do Censo 2025 coincidem com os códigos de endereço do e-MEC.</li>
-        <li>Destino em 2026 (e-MEC de 16/08/2026, cursos "Em atividade"; pelo seletor, todos ou só os polos semipresenciais com data de início de funcionamento preenchida): O1, a mesma IES tem Pedagogia semipresencial no mesmo polo; O2, no mesmo município, em outro polo; O3, a mesma IES tem Pedagogia presencial no município; O4, outra IES do mesmo grupo econômico tem oferta semipresencial ou presencial no município; O5, a oferta foi encerrada no local, mas a IES mantém Pedagogia em outros lugares; O6, a IES não tem nenhuma Pedagogia ativa.</li>
+        <li>Destino em 2026 (e-MEC de 16/08/2026, cursos "Em atividade"; pelo seletor, todos ou só os polos semipresenciais com data de início de funcionamento preenchida): O1, a mesma IES tem Pedagogia semipresencial no mesmo polo; O2, no mesmo município, em outro polo; O3, a mesma IES tem Pedagogia presencial no município; O4, outra IES do mesmo grupo econômico tem oferta semipresencial ou presencial no município; O5, sem nova oferta da IES ou do grupo no município, mas a IES mantém Pedagogia em outros lugares; O6, a IES não tem nenhuma Pedagogia ativa. Em O5 e O6 o curso EaD de origem segue "Em extinção" em 95% dos casos, com turmas em andamento: o que acaba é o ingresso, não a oferta para quem já está matriculado.</li><li>Robustez da chave: 86% dos polos EaD de 2025 aparecem no e-MEC. Só a separação entre O1 e O2 depende do código do polo; os demais destinos são decididos pelo município.</li>
         <li>Não há dados de ingresso ou matrícula de 2026: o semipresencial de 2026 aparece só como situação de oferta no e-MEC. Novas ofertas: polos semipresenciais de IES privadas em municípios onde a IES não tinha Pedagogia EaD em 2025.</li>
         <li>A trajetória da IES (T1 a T6, Quadro 4 do projeto) aparece só no gráfico de dispersão, como atributo da IES. Tipologia k=4, grupos econômicos e IGC vêm da análise de exposição (base 2024); IES fora dela aparecem como "Sem tipologia".</li>
         <li>Situação dos municípios: cruzamento das matrículas EaD de 2025 (todas as redes) com os endereços de oferta ativos no e-MEC.</li>
@@ -419,9 +419,9 @@ dash.calc('serie', {inputs: ['iesuf', 'nacional'], title: 'Série anual por form
       for (const m of [1, 2, 3]) {
         const a = acc[y + '|' + m]; const has = !!a && (a.mat + a.ing) > 0; const z = m === 3 && y < 2025 ? null : 0;
         row['mat' + m] = has ? a.mat : z; row['ing' + m] = has ? a.ing : z; row['conc' + m] = has ? a.conc : z;
-        row['des' + m] = has ? PD.desist(a) : null;
+        row['des' + m] = has && y >= 2010 ? PD.desist(a) : null; // 2009: situação de vínculo incompleta (sem transferidos)
         row['p25_' + m] = has && a.ing > 0 ? Math.round(1000 * a.ing25 / a.ing) / 10 : null;
-        row['ocup' + m] = has && vag[y + '|' + m] > 0 ? Math.round(1000 * a.ing / vag[y + '|' + m]) / 10 : null;
+        row['ocup' + m] = has && vag[y + '|' + m] > 0 && !(m === 2 && y < 2013) && m !== 3 ? Math.round(1000 * a.ing / vag[y + '|' + m]) / 10 : null; // vagas EaD 2009–2012 inconsistentes; semipresencial começou no 2º sem. 2025
         if (has) { mt += a.mat; it += a.ing; ct += a.conc; if (m === 2) me += a.mat; }
       }
       row.mat = mt; row.ing = it; row.conc = ct; row.pctead = mt > 0 ? Math.round(1000 * me / mt) / 10 : null;
@@ -487,12 +487,12 @@ dash.calc('munsel', {inputs: ['munof', 'muncoord'], title: 'Indicadores por muni
   }});
 
 dash.calc('grupos', {inputs: ['iesuf', 'ies'], title: 'Matrículas por grupo econômico',
-  description: 'Soma das matrículas das IES de cada grupo no ano, formato, local e rede escolhidos; 15 maiores.',
+  description: 'Soma das matrículas das IES privadas de cada grupo no ano, formato, local e rede escolhidos; 15 maiores; participação sobre o total privado.',
   fn: (iesuf, ies) => {
     const p = dash.params(); const y = Number(p.ano) || 2025; const mod = String(p.modg ?? '2'); const g = {}; ies.forEach((r) => { g[r.id] = r.grupo; });
     const acc = {}; let tot = 0;
     for (const r of iesuf) {
-      if (+r.ano !== y || (mod !== '0' && String(r.mod) !== mod) || !PD.inRede(r.rc, p.rede) || !PD.inLocal(r.uf, p.local)) continue;
+      if (r.rc === 'PUB' || +r.ano !== y || (mod !== '0' && String(r.mod) !== mod) || !PD.inRede(r.rc, p.rede) || !PD.inLocal(r.uf, p.local)) continue;
       const k = g[r.ies] || ('IES ' + r.ies); const a = acc[k] || (acc[k] = {grupo: k, mat: 0, ing: 0, s: new Set()});
       a.mat += +r.mat; a.ing += +r.ing; if (+r.mat > 0) a.s.add(r.ies); tot += +r.mat;
     }
@@ -535,7 +535,7 @@ dash.calc('iestab', {inputs: ['iesuf', 'ies'], title: 'IES com mais matrículas'
     });
   }});
 
-PD.DEST = [['O1', 'O1 · Semipresencial no mesmo polo'], ['O2', 'O2 · Semipresencial em outro polo do município'], ['O3', 'O3 · Presencial da IES no município'], ['O4', 'O4 · Outra IES do grupo no município'], ['O5', 'O5 · Encerrada no local; IES segue em outros'], ['O6', 'O6 · Encerrada; IES saiu da Pedagogia']];
+PD.DEST = [['O1', 'O1 · Semipresencial no mesmo polo'], ['O2', 'O2 · Semipresencial em outro polo do município'], ['O3', 'O3 · Presencial da IES no município'], ['O4', 'O4 · Outra IES do grupo no município'], ['O5', 'O5 · Sem nova oferta no local; IES segue em outros'], ['O6', 'O6 · Sem nova oferta; IES sem Pedagogia ativa']];
 PD.dk = (p) => (p.semiini === 'ini' ? 'destino_ini' : 'destino');
 PD.sk = (p) => (p.semiini === 'ini' ? 'situacao_ini' : 'situacao');
 PD.DESTC = {O1: () => PD.col(0), O2: () => PD.col(2), O3: () => PD.col(1), O4: () => PD.col(3), O5: () => PD.col(4), O6: () => 'var(--cds-chart-status-critical)'};
