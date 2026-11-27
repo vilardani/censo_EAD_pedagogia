@@ -5,7 +5,7 @@ OUT = P + r'\repo\docs'
 os.makedirs(OUT + r'\data', exist_ok=True)
 FILES = {'nacional': 'nacional.csv', 'iesuf': 'ies_uf.csv', 'munof': 'municipios_oferta.csv', 'ies': 'ies.csv',
          'muncoord': 'municipios_coord.csv', 'traj': 'trajetorias_2026.csv', 'mun26': 'municipios_2026.csv',
-         'oferta': 'oferta_cursos.csv', 'ofertas': 'ofertas_2026.csv', 'geo': 'uf_geo.json'}
+         'oferta': 'oferta_cursos.csv', 'ofertas': 'ofertas_2026.csv', 'geo': 'uf_geo.json', 'ufmun': 'uf_municipios.csv'}
 for f in FILES.values(): shutil.copy(P + r'\assets\\' + f, OUT + r'\data\\' + f)
 
 page = open(P + r'\pagina\index.html', encoding='utf-8').read()

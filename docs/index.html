@@ -193,7 +193,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--color-fg-muted) 50%
         <select class="dash-select" id="f-modmap" data-param="modmap"><option value="0">Todos</option><option value="1">Presencial</option><option value="2">EaD</option><option value="3">Semipresencial</option></select>
       </label>
       <label for="f-metric">Indicador
-        <select class="dash-select" id="f-metric" data-param="metric"><option value="mat">Matrículas</option><option value="ing">Ingressantes</option><option value="conc">Concluintes</option><option value="des">Desistência anual (%)</option></select>
+        <select class="dash-select" id="f-metric" data-param="metric"><option value="mat">Matrículas</option><option value="ing">Ingressantes</option><option value="conc">Concluintes</option><option value="des">Desistência anual (%)</option><option value="pctmun">% dos municípios com o curso</option></select>
       </label>
       <label for="f-camada">Camada do mapa
         <select class="dash-select" id="f-camada" data-param="camada"><option value="uf">UFs</option><option value="mun">Municípios (bolhas)</option></select>
@@ -202,14 +202,15 @@ background-image:linear-gradient(45deg,transparent 50%,var(--color-fg-muted) 50%
     <div class="pd-grid">
       <div class="pd-card" id="card-mapa">
         <h2>Distribuição geográfica no ano de referência</h2>
-        <p class="pd-note">Na EaD, o município é o do polo de apoio presencial. Bolhas proporcionais ao indicador (desistência usa matrículas).</p>
+        <p class="pd-note">Na EaD, o município é o do polo de apoio presencial. Bolhas proporcionais ao indicador (desistência e % de municípios usam matrículas).</p>
         <div class="pd-chart tall" data-draw="map-uf" data-source="ufs munsel geo"></div>
       </div>
       <div class="pd-card" id="card-tbuf">
         <h2>Indicadores por UF</h2>
+        <p class="pd-note">Municípios: com matrícula ativa em Pedagogia no ano, formato e rede escolhidos (local de oferta; polo, na EaD). % sobre o total de municípios da UF (IBGE, 5.571).</p>
         <div class="pd-tw">
           <table data-source="ufs" data-row-key="uf" id="tab-uf">
-            <thead><tr><th data-field="uf">UF</th><th data-field="mat">Matrículas</th><th data-field="ing">Ingressantes</th><th data-field="conc">Concluintes</th><th data-field="des">Desist. (%)</th><th data-field="nies">IES</th></tr></thead>
+            <thead><tr><th data-field="uf">UF</th><th data-field="mat">Matrículas</th><th data-field="ing">Ingressantes</th><th data-field="conc">Concluintes</th><th data-field="des">Desist. (%)</th><th data-field="nies">IES</th><th data-field="nmun">Municípios</th><th data-field="pctmun">% dos municípios</th></tr></thead>
             <tbody data-draw="tb-uf"></tbody>
           </table>
         </div>
@@ -340,7 +341,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--color-fg-muted) 50%
 </div>
 <script>
 window.dash = (() => {
-  const FILES = {"nacional": "nacional.csv", "iesuf": "ies_uf.csv", "munof": "municipios_oferta.csv", "ies": "ies.csv", "muncoord": "municipios_coord.csv", "traj": "trajetorias_2026.csv", "mun26": "municipios_2026.csv", "oferta": "oferta_cursos.csv", "ofertas": "ofertas_2026.csv", "geo": "uf_geo.json"};
+  const FILES = {"nacional": "nacional.csv", "iesuf": "ies_uf.csv", "munof": "municipios_oferta.csv", "ies": "ies.csv", "muncoord": "municipios_coord.csv", "traj": "trajetorias_2026.csv", "mun26": "municipios_2026.csv", "oferta": "oferta_cursos.csv", "ofertas": "ofertas_2026.csv", "geo": "uf_geo.json", "ufmun": "uf_municipios.csv"};
   const store = {}, calcs = {}, draws = [], hooks = []; let ver = 0; let params = {"ano": 2025, "local": "", "rede": "", "modmap": "0", "metric": "mat", "camada": "uf", "modg": "2", "tipo": "", "semiini": ""};
   const cache = {};
   const conv = (rows) => rows;
@@ -459,16 +460,23 @@ dash.calc('nmunserie', {inputs: ['munof'], title: 'Municípios com matrícula po
     return out;
   }});
 
-dash.calc('ufs', {inputs: ['iesuf'], title: 'Indicadores por UF no ano de referência',
-  description: 'Soma por UF do local de oferta, no formato e rede escolhidos.',
-  fn: (iesuf) => {
+dash.calc('ufs', {inputs: ['iesuf', 'munof', 'ufmun'], title: 'Indicadores por UF no ano de referência',
+  description: 'Soma por UF do local de oferta, no formato e rede escolhidos; municípios com matrícula > 0 e sua participação no total de municípios da UF (IBGE).',
+  fn: (iesuf, munof, ufmun) => {
     const p = dash.params(); const y = Number(p.ano) || 2025; const mod = String(p.modmap ?? '0'); const acc = {};
     for (const r of iesuf) {
       if (+r.ano !== y || (mod !== '0' && String(r.mod) !== mod) || !PD.inRede(r.rc, p.rede) || !PD.UF2REG[r.uf]) continue;
       const a = acc[r.uf] || (acc[r.uf] = {uf: r.uf, mat: 0, ing: 0, conc: 0, tranc: 0, desv: 0, transf: 0, ies: new Set()});
       a.mat += +r.mat; a.ing += +r.ing; a.conc += +r.conc; a.tranc += +r.tranc; a.desv += +r.desv; a.transf += +r.transf; if (+r.mat > 0) a.ies.add(r.ies);
     }
-    return PD.UFS.map((u) => { const a = acc[u]; return a ? {uf: u, mat: a.mat, ing: a.ing, conc: a.conc, des: PD.desist(a), nies: a.ies.size} : {uf: u, mat: 0, ing: 0, conc: 0, des: null, nies: 0}; })
+    const mun = {};
+    for (const r of munof) {
+      if (+r.ano !== y || +r.mat <= 0 || (mod !== '0' && String(r.mod) !== mod) || !PD.inRede(r.rc, p.rede)) continue;
+      const u = PD.munUF(r.mun); (mun[u] || (mun[u] = new Set())).add(r.mun);
+    }
+    const tot = {}; ufmun.forEach((r) => { tot[r.uf] = +r.n_mun; });
+    return PD.UFS.map((u) => { const a = acc[u]; const nm = (mun[u] || new Set()).size; const pm = tot[u] ? Math.round(1000 * nm / tot[u]) / 10 : null;
+      return a ? {uf: u, mat: a.mat, ing: a.ing, conc: a.conc, des: PD.desist(a), nies: a.ies.size, nmun: nm, pctmun: pm} : {uf: u, mat: 0, ing: 0, conc: 0, des: null, nies: 0, nmun: nm, pctmun: pm}; })
       .sort((a, b) => b.mat - a.mat);
   }});
 
@@ -676,10 +684,10 @@ dash.draw('map-uf', (el) => {
     .style('stroke', 'var(--color-border-line)').style('stroke-width', 0.8)
     .style('opacity', (f) => PD.inLocal(f.properties.uf, p.local) ? 1 : 0.35)
     .on('pointermove', (ev, f) => { if (cam !== 'uf') return; const u = U[f.properties.uf] || {}; const [x, y] = d3.pointer(ev, el);
-      tip.show([[[f.properties.nome || f.properties.uf, true]], [['Matrículas: '], [PD.f.int(u.mat), true]], [['Ingressantes: '], [PD.f.int(u.ing), true]], [['Concluintes: '], [PD.f.int(u.conc), true]], [['Desistência: '], [PD.f.pct(u.des), true]], [['IES: '], [PD.f.int(u.nies), true]]], x, y); })
+      tip.show([[[f.properties.nome || f.properties.uf, true]], [['Matrículas: '], [PD.f.int(u.mat), true]], [['Ingressantes: '], [PD.f.int(u.ing), true]], [['Concluintes: '], [PD.f.int(u.conc), true]], [['Desistência: '], [PD.f.pct(u.des), true]], [['IES: '], [PD.f.int(u.nies), true]], [['Municípios com o curso: '], [PD.f.int(u.nmun) + ' (' + PD.f.pct(u.pctmun) + ')', true]]], x, y); })
     .on('pointerleave', () => tip.hide());
   if (cam === 'mun') {
-    const k = met === 'des' ? 'mat' : met; const mm = d3.max(mun, (d) => d[k]) || 1; const rs = d3.scaleSqrt().domain([0, mm]).range([0, 22]);
+    const k = (met === 'des' || met === 'pctmun') ? 'mat' : met; const mm = d3.max(mun, (d) => d[k]) || 1; const rs = d3.scaleSqrt().domain([0, mm]).range([0, 22]);
     svg.append('g').selectAll('circle').data(mun.filter((d) => d[k] > 0).slice().sort((a, b) => b[k] - a[k])).join('circle')
       .attr('cx', (d) => proj([d.lon, d.lat])[0]).attr('cy', (d) => proj([d.lon, d.lat])[1]).attr('r', (d) => Math.max(1.2, rs(d[k])))
       .style('fill', c).style('fill-opacity', 0.45).style('stroke', c).style('stroke-width', 0.5)
@@ -688,8 +696,8 @@ dash.draw('map-uf', (el) => {
   }
 });
 dash.draw('tb-uf', (tb) => { const d = dash.data('ufs'); tb.replaceChildren(); if (d.status !== 'ok') return;
-  d.data.forEach((u) => { const tr = document.createElement('tr'); [u.uf, PD.f.int(u.mat), PD.f.int(u.ing), PD.f.int(u.conc), PD.f.pct(u.des), PD.f.int(u.nies)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); tb.appendChild(tr); }); });
-dash.draw('bars-mun', (el) => { const r = PD.ok(el, ['munsel']); if (!r) return; const met = dash.params().metric || 'mat'; const k = met === 'des' ? 'mat' : met;
+  d.data.forEach((u) => { const tr = document.createElement('tr'); [u.uf, PD.f.int(u.mat), PD.f.int(u.ing), PD.f.int(u.conc), PD.f.pct(u.des), PD.f.int(u.nies), PD.f.int(u.nmun), PD.f.pct(u.pctmun)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); tb.appendChild(tr); }); });
+dash.draw('bars-mun', (el) => { const r = PD.ok(el, ['munsel']); if (!r) return; const met = dash.params().metric || 'mat'; const k = (met === 'des' || met === 'pctmun') ? 'mat' : met;
   const rows = r[0].slice().sort((a, b) => b[k] - a[k]).slice(0, 15).map((d) => Object.assign({lab: d.nome + ' (' + d.uf + ')'}, d));
   if (!rows.length) { PD.fail(el, 'empty'); return; }
   PD.bars(el, rows, {label: 'lab', v: k, c: PD.col(1), fmt: (d) => PD.f.int(d[k])}); });
