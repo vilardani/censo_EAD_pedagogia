@@ -75,7 +75,13 @@ background-image:linear-gradient(45deg,transparent 50%,var(--color-fg-muted) 50%
 .pd th,.pd td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
 .pd th:first-child,.pd td:first-child,.pd td.tx,.pd th.tx{text-align:left}
 .pd td.tx{max-width:28ch;overflow:hidden;text-overflow:ellipsis}
-.pd th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.pd th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);white-space:normal;vertical-align:bottom;min-width:6ch}
+.pd th[data-field]{cursor:pointer;user-select:none}
+.pd th[data-field]:hover{color:var(--color-fg)}
+.pd th[data-field]:focus-visible{outline:2px solid var(--color-fg);outline-offset:-2px}
+.pd th[aria-sort="descending"]::after{content:" ↓"}
+.pd th[aria-sort="ascending"]::after{content:" ↑"}
+.pd th[aria-sort="descending"],.pd th[aria-sort="ascending"]{color:var(--color-fg)}
 .pd-pill{display:inline-block;padding:1px 6px;border-radius:999px;border:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption)}
 .pd details{border-top:1px solid var(--color-border-line);padding-top:var(--cds-pad-sm)}
 .pd details summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
@@ -207,7 +213,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--color-fg-muted) 50%
       </div>
       <div class="pd-card" id="card-tbuf">
         <h2>Indicadores por UF</h2>
-        <p class="pd-note">Municípios: com matrícula ativa em Pedagogia no ano, formato e rede escolhidos (local de oferta; polo, na EaD). % sobre o total de municípios da UF (IBGE, 5.571).</p>
+        <p class="pd-note">Clique no nome de uma coluna para ordenar; clique de novo para inverter. Municípios: com matrícula ativa em Pedagogia no ano, formato e rede escolhidos (local de oferta; polo, na EaD). % sobre o total de municípios da UF (IBGE, 5.571).</p>
         <div class="pd-tw">
           <table data-source="ufs" data-row-key="uf" id="tab-uf">
             <thead><tr><th data-field="uf">UF</th><th data-field="mat">Matrículas</th><th data-field="ing">Ingressantes</th><th data-field="conc">Concluintes</th><th data-field="des">Desist. (%)</th><th data-field="nies">IES</th><th data-field="nmun">Municípios</th><th data-field="pctmun">% dos municípios</th></tr></thead>
@@ -590,6 +596,19 @@ dash.calc('kpi26', {inputs: ['ofertas', 'mun26', 'serie'], title: 'Indicadores d
       mun_ead25: m.length, mun_sem: sem.length, ing_semi25: s25.ing3 || 0, ing_ead25: s25.ing2 || 0}];
   }});
 
+/* ---------- ordenação das tabelas ---------- */
+PD.SORT = {'tab-uf': {k: 'mat', dir: -1}, 'tab-ies': {k: 'mat', dir: -1}, 'tab-oferta': null};
+PD.sorted = (id, rows) => {
+  const s = PD.SORT[id]; if (!s) return rows;
+  const num = (v) => (v === null || v === undefined || v === '' ? null : (isFinite(+v) ? +v : v));
+  return rows.slice().sort((a, b) => {
+    const x = num(a[s.k]), y = num(b[s.k]);
+    if (x === null && y === null) return 0; if (x === null) return 1; if (y === null) return -1;
+    if (typeof x === 'number' && typeof y === 'number') return s.dir * (x - y);
+    return s.dir * String(x).localeCompare(String(y), 'pt-BR');
+  });
+};
+
 /* ---------- desenho ---------- */
 PD.fail = (el, st) => { el.replaceChildren(); const p = document.createElement('p'); p.className = 'pd-err'; p.textContent = st === 'error' ? 'Não foi possível carregar estes dados.' : 'Sem dados para o recorte escolhido.'; el.appendChild(p); };
 PD.ok = (el, ids) => { for (const id of ids) { const d = dash.data(id); if (d.status !== 'ok') { if (d.status === 'loading') { el.replaceChildren(); el.textContent = '—'; el.classList.add('dash-skeleton'); } else { el.classList.remove('dash-skeleton'); PD.fail(el, d.status); } return null; } } el.classList.remove('dash-skeleton'); return ids.map((id) => dash.data(id).data); };
@@ -696,7 +715,7 @@ dash.draw('map-uf', (el) => {
   }
 });
 dash.draw('tb-uf', (tb) => { const d = dash.data('ufs'); tb.replaceChildren(); if (d.status !== 'ok') return;
-  d.data.forEach((u) => { const tr = document.createElement('tr'); [u.uf, PD.f.int(u.mat), PD.f.int(u.ing), PD.f.int(u.conc), PD.f.pct(u.des), PD.f.int(u.nies), PD.f.int(u.nmun), PD.f.pct(u.pctmun)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); tb.appendChild(tr); }); });
+  PD.sorted('tab-uf', d.data).forEach((u) => { const tr = document.createElement('tr'); [u.uf, PD.f.int(u.mat), PD.f.int(u.ing), PD.f.int(u.conc), PD.f.pct(u.des), PD.f.int(u.nies), PD.f.int(u.nmun), PD.f.pct(u.pctmun)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); tb.appendChild(tr); }); });
 dash.draw('bars-mun', (el) => { const r = PD.ok(el, ['munsel']); if (!r) return; const met = dash.params().metric || 'mat'; const k = (met === 'des' || met === 'pctmun') ? 'mat' : met;
   const rows = r[0].slice().sort((a, b) => b[k] - a[k]).slice(0, 15).map((d) => Object.assign({lab: d.nome + ' (' + d.uf + ')'}, d));
   if (!rows.length) { PD.fail(el, 'empty'); return; }
@@ -711,7 +730,7 @@ dash.draw('hhi', (el) => { const d = dash.data('conc'); const y = Number(dash.pa
   if (d.status !== 'ok') { el.textContent = '—'; return; } const i = d.data.findIndex((r) => r.ano === y);
   el.dataset.row = String(i); el.textContent = i < 0 ? '—' : PD.f.int(d.data[i].hhi); });
 dash.draw('tb-ies', (tb) => { const d = dash.data('iestab'); tb.replaceChildren(); if (d.status !== 'ok') return;
-  d.data.forEach((u) => { const tr = document.createElement('tr'); tr.dataset.key = String(u.ies);
+  PD.sorted('tab-ies', d.data).forEach((u) => { const tr = document.createElement('tr'); tr.dataset.key = String(u.ies);
     [[u.nome, 1], [u.uf], [u.grupo, 1], [u.tipo, 1], [PD.f.int(u.mat)], [PD.f.pct(u.share)], [PD.f.int(u.ing)], [PD.f.pct(u.des)], [PD.f.int(u.nmun)]].forEach(([v, t]) => { const td = document.createElement('td'); if (t) { td.className = 'tx'; td.title = v || ''; } td.textContent = v || '—'; tr.appendChild(td); }); tb.appendChild(tr); }); });
 
 /* cenário 2026 */
@@ -756,10 +775,23 @@ dash.draw('ch-scatter', (el) => {
     .on('pointerleave', () => tip.hide());
 });
 dash.draw('tb-oferta', (tb) => { const d = dash.data('oferta'); tb.replaceChildren(); if (d.status !== 'ok') return;
-  d.data.forEach((u) => { const tr = document.createElement('tr'); tr.dataset.key = [u.fonte, u.mod, u.sit, u.rede].map(encodeURIComponent).join(',');
+  PD.sorted('tab-oferta', d.data).forEach((u) => { const tr = document.createElement('tr'); tr.dataset.key = [u.fonte, u.mod, u.sit, u.rede].map(encodeURIComponent).join(',');
     [[u.fonte], [PD.MODN[+u.mod], 1], [u.sit, 1], [u.rede, 1], [PD.f.int(+u.cursos)]].forEach(([v, t]) => { const td = document.createElement('td'); if (t) td.className = 'tx'; td.textContent = v; tr.appendChild(td); }); tb.appendChild(tr); }); });
 
 /* ---------- controles ---------- */
+const TBDRAW = {'tab-uf': 'tb-uf', 'tab-ies': 'tb-ies', 'tab-oferta': 'tb-oferta'};
+const TXT = ['uf', 'nome', 'grupo', 'tipo', 'fonte', 'mod', 'sit', 'rede'];
+const markSort = () => Object.keys(TBDRAW).forEach((id) => document.querySelectorAll('#' + id + ' th[data-field]').forEach((th) => {
+  const s = PD.SORT[id]; th.setAttribute('aria-sort', s && s.k === th.dataset.field ? (s.dir < 0 ? 'descending' : 'ascending') : 'none'); }));
+Object.keys(TBDRAW).forEach((id) => document.querySelectorAll('#' + id + ' th[data-field]').forEach((th) => {
+  th.setAttribute('tabindex', '0'); th.setAttribute('aria-label', 'Ordenar por ' + th.textContent.trim());
+  const go = () => { const k = th.dataset.field; const s = PD.SORT[id];
+    PD.SORT[id] = s && s.k === k ? {k, dir: -s.dir} : {k, dir: TXT.includes(k) ? 1 : -1};
+    markSort(); dash.draw(TBDRAW[id]); };
+  th.addEventListener('click', go);
+  th.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+}));
+markSort();
 document.querySelectorAll('[data-sw]').forEach((e) => { e.style.background = PD.col(Number(e.dataset.sw)); });
 const syncCtl = () => { const p = dash.params(); document.querySelectorAll('select[data-param]').forEach((s) => { if (document.activeElement === s) return; const v = p[s.dataset.param]; if (v != null) s.value = String(v); }); };
 document.querySelectorAll('select[data-param]').forEach((s) => { s.addEventListener('change', () => { dash.setParams({[s.dataset.param]: s.dataset.num ? Number(s.value) : s.value}); }); });
