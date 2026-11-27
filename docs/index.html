@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel Pedagogia 2009–2026</title>
+<meta name="description" content="Evolução da Pedagogia presencial, EaD e semipresencial (Censo INEP 2009–2025) e cenário pós-Decreto 12.456/2025 (e-MEC ago/2026).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@400&display=swap">
+<style>
+:root{--color-fg:#1d2430;--color-fg-muted:#5b6474;--color-bg:#f6f7f9;--color-panel:#ffffff;--color-border-line:#dde1e7;
+--color-ok:#2e7d4f;--color-warn:#b7791f;--color-bad:#b3261e;
+--font-anthropic-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-anthropic-serif:"Source Serif 4",Georgia,serif;
+--cds-font-size-caption:12px;--cds-font-size-body:15px;--cds-font-size-heading:17px;--cds-font-size-title:28px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-gap-xl:32px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:14px;--cds-pad-lg:18px;--cds-pad-xl:28px;--cds-radius:8px;
+--cds-chart-muted:#b8bfca;--cds-chart-status-critical:#c8362b;--cds-chart-grid:#e7eaef;--cds-chart-axis:#9aa3b0;--cds-chart-reference:#7d8694;
+--cds-text-secondary:#5b6474;--cds-surface-popover:#ffffff;--cds-border:#d3d8df;--cds-shadow-popover:0 4px 14px rgba(20,30,50,.12);
+--s1:#2f6db5;--s2:#d9822b;--s3:#2e9a6a;--s4:#8a5cc2;--s5:#6b7a8f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--color-fg:#e6e9ee;--color-fg-muted:#a3abb8;--color-bg:#14181f;--color-panel:#1c222b;--color-border-line:#2d3540;
+--color-ok:#5cc28a;--color-warn:#e0a84a;--color-bad:#f07167;--cds-chart-muted:#5a6473;--cds-chart-status-critical:#f07167;--cds-chart-grid:#28303a;--cds-chart-axis:#6c7685;--cds-chart-reference:#8b95a3;
+--cds-text-secondary:#a3abb8;--cds-surface-popover:#222932;--cds-border:#38414d;--cds-shadow-popover:0 4px 14px rgba(0,0,0,.5);
+--s1:#6ea2e6;--s2:#f0a35c;--s3:#5cc28a;--s4:#b08ee0;--s5:#93a1b5;color-scheme:dark}}
+[hidden]{display:none!important}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:15px}
+.wrap{max-width:1280px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.dash-select{appearance:none;font:inherit;font-size:14px;color:var(--color-fg);background-color:var(--color-panel);border:1px solid var(--color-border-line);border-radius:6px;padding:6px 30px 6px 10px;
+background-image:linear-gradient(45deg,transparent 50%,var(--color-fg-muted) 50%),linear-gradient(135deg,var(--color-fg-muted) 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat;max-width:100%}
+.dash-select:focus-visible{outline:2px solid var(--s1);outline-offset:1px}
+.dash-skeleton{color:transparent!important;background:var(--color-border-line);border-radius:4px;min-width:3ch;display:inline-block}
+.pd-chart.dash-skeleton{display:block}
+.foot{margin-top:32px;color:var(--color-fg-muted);font-size:12px}
+.foot a{color:inherit}
+
+.pd{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.pd h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;text-wrap:balance}
+.pd h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0;text-wrap:balance}
+.pd h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.pd p{margin:0;max-width:72ch;line-height:1.5}
+.pd-lede{font-size:var(--cds-font-size-body)}
+.pd-muted,.pd-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.pd-head{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.pd-filters{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:flex-end}
+.pd-filters label,.pd-ctl label{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pd-ctl{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:flex-end}
+.pd-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--color-border-line)}
+.pd-tab{appearance:none;border:0;background:none;color:var(--color-fg-muted);font:inherit;font-size:var(--cds-font-size-body);padding:8px 12px;border-bottom:2px solid transparent;cursor:pointer}
+.pd-tab[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--color-fg)}
+.pd-tab:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.pd-sec{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.pd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:var(--cds-gap-md)}
+.pd-kpi{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);display:flex;flex-direction:column;gap:4px;min-width:0}
+.pd-kpi .lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pd-kpi .val{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.1}
+.pd-kpi .sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.pd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:var(--cds-gap-lg)}
+.pd-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0}
+.pd-chart{position:relative;min-height:240px;width:100%}
+.pd-chart.tall{min-height:420px}
+.pd-chart svg{display:block;overflow:visible}
+.pd-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pd-legend span{display:inline-flex;align-items:center;gap:6px}
+.pd-sw{width:10px;height:10px;border-radius:2px;display:inline-block;background:var(--cds-chart-muted)}
+.pd-sw.crit{background:var(--cds-chart-status-critical)}
+.pd-tick{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.pd-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:5;font-variant-numeric:tabular-nums}
+.pd-tip b{font-weight:var(--cds-font-weight-medium)}
+.pd-bars{display:flex;flex-direction:column;gap:6px}
+.pd-bar{display:grid;grid-template-columns:minmax(0,40%) 1fr auto;gap:8px;align-items:center;font-size:var(--cds-font-size-caption)}
+.pd-bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd-bar .tr{height:12px;background:color-mix(in srgb,var(--cds-chart-grid) 60%,transparent);border-radius:2px;overflow:hidden;display:flex}
+.pd-bar .fl{height:100%}
+.pd-bar .vl{font-variant-numeric:tabular-nums;color:var(--color-fg-muted);min-width:7ch;text-align:right}
+.pd-tw{overflow-x:auto}
+.pd table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.pd th,.pd td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.pd th:first-child,.pd td:first-child,.pd td.tx,.pd th.tx{text-align:left}
+.pd td.tx{max-width:28ch;overflow:hidden;text-overflow:ellipsis}
+.pd th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.pd-pill{display:inline-block;padding:1px 6px;border-radius:999px;border:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption)}
+.pd details{border-top:1px solid var(--color-border-line);padding-top:var(--cds-pad-sm)}
+.pd details summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.pd details ul{margin:var(--cds-gap-sm) 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;max-width:80ch;line-height:1.5}
+.pd-err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+@media print{.pd-tabs,.pd-filters{display:none}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+<div class="pd" id="painel">
+  <header class="pd-head" id="topo">
+    <h1>Pedagogia no Brasil: presencial, EaD e semipresencial (2009–2026)</h1>
+    <p class="pd-lede" data-read lang="pt-BR">Em <b data-draw="k" data-fmt="ano" data-source="kpi" data-field="ano" data-row="0" class="dash-skeleton">—</b>, o recorte selecionado somava <b data-draw="k" data-fmt="int" data-source="kpi" data-field="mat" data-row="0" class="dash-skeleton">—</b> matrículas em Pedagogia, <b data-draw="k" data-fmt="pct" data-source="kpi" data-field="pctead" data-row="0" class="dash-skeleton">—</b> delas em cursos a distância. Os ingressantes <span data-draw="kdir">—</span> <b data-draw="k" data-fmt="absvar" data-source="kpi" data-field="ing_var" data-row="0" class="dash-skeleton">—</b> em relação ao ano anterior. O Decreto nº 12.456/2025 vedou novas ofertas de licenciatura a distância a partir do ingresso de 2026.</p>
+    <p class="pd-note">Fontes: Microdados do Censo da Educação Superior (INEP) 2009–2025, curso de Pedagogia (CINE 0113P01), e consulta ao cadastro e-MEC em 16/08/2026.</p>
+  </header>
+
+  <div class="pd-filters" id="filtros">
+    <label for="f-ano">Ano de referência
+      <select class="dash-select" id="f-ano" data-param="ano" data-num="1">
+        <option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option>
+      </select>
+    </label>
+    <label for="f-local">Região ou UF
+      <select class="dash-select" id="f-local" data-param="local">
+        <option value="">Brasil</option>
+        <optgroup label="Regiões"><option value="R:N">Norte</option><option value="R:NE">Nordeste</option><option value="R:SE">Sudeste</option><option value="R:S">Sul</option><option value="R:CO">Centro-Oeste</option></optgroup>
+        <optgroup label="UFs"><option>AC</option><option>AL</option><option>AM</option><option>AP</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MG</option><option>MS</option><option>MT</option><option>PA</option><option>PB</option><option>PE</option><option>PI</option><option>PR</option><option>RJ</option><option>RN</option><option>RO</option><option>RR</option><option>RS</option><option>SC</option><option>SE</option><option>SP</option><option>TO</option></optgroup>
+      </select>
+    </label>
+    <label for="f-rede">Rede
+      <select class="dash-select" id="f-rede" data-param="rede">
+        <option value="">Todas</option><option value="PUB">Pública</option><option value="PRIV">Privada</option><option value="PCF">Privada com fins lucrativos</option><option value="PSF">Privada sem fins lucrativos</option>
+      </select>
+    </label>
+  </div>
+
+  <nav class="pd-tabs" role="tablist" aria-label="Seções do painel">
+    <button class="pd-tab" role="tab" data-tab="panorama" aria-selected="true">Panorama</button>
+    <button class="pd-tab" role="tab" data-tab="fluxo" aria-selected="false">Ingresso, conclusão e evasão</button>
+    <button class="pd-tab" role="tab" data-tab="territorio" aria-selected="false">Território</button>
+    <button class="pd-tab" role="tab" data-tab="instituicoes" aria-selected="false">Instituições e grupos</button>
+    <button class="pd-tab" role="tab" data-tab="cenario2026" aria-selected="false">Cenário pós-Decreto</button>
+    <button class="pd-tab" role="tab" data-tab="metodo" aria-selected="false">Notas de método</button>
+  </nav>
+
+  <!-- PANORAMA -->
+  <section class="pd-sec" id="panorama">
+    <div class="pd-kpis" id="kpis">
+      <div class="pd-kpi" id="kpi-mat"><span class="lab">Matrículas</span><span class="val dash-skeleton" data-draw="k" data-fmt="int" data-source="kpi" data-field="mat" data-row="0">—</span><span class="sub"><span data-draw="k" data-fmt="var" data-source="kpi" data-field="mat_var" data-row="0">—</span> vs. ano anterior</span></div>
+      <div class="pd-kpi" id="kpi-ing"><span class="lab">Ingressantes</span><span class="val dash-skeleton" data-draw="k" data-fmt="int" data-source="kpi" data-field="ing" data-row="0">—</span><span class="sub"><span data-draw="k" data-fmt="var" data-source="kpi" data-field="ing_var" data-row="0">—</span> vs. ano anterior</span></div>
+      <div class="pd-kpi" id="kpi-conc"><span class="lab">Concluintes</span><span class="val dash-skeleton" data-draw="k" data-fmt="int" data-source="kpi" data-field="conc" data-row="0">—</span><span class="sub"><span data-draw="k" data-fmt="var" data-source="kpi" data-field="conc_var" data-row="0">—</span> vs. ano anterior</span></div>
+      <div class="pd-kpi" id="kpi-ead"><span class="lab">Participação da EaD nas matrículas</span><span class="val dash-skeleton" data-draw="k" data-fmt="pct" data-source="kpi" data-field="pctead" data-row="0">—</span><span class="sub">semipresencial: <span data-draw="k" data-fmt="int" data-source="kpi" data-field="mat_semi" data-row="0">—</span> matrículas</span></div>
+      <div class="pd-kpi" id="kpi-des"><span class="lab">Desistência anual: EaD × presencial</span><span class="val dash-skeleton" data-draw="k" data-fmt="pct" data-source="kpi" data-field="des_ead" data-row="0">—</span><span class="sub">presencial: <span data-draw="k" data-fmt="pct" data-source="kpi" data-field="des_pres" data-row="0">—</span></span></div>
+      <div class="pd-kpi" id="kpi-ies"><span class="lab">IES com matrícula</span><span class="val dash-skeleton" data-draw="k" data-fmt="int" data-source="kpi" data-field="nies" data-row="0">—</span><span class="sub">em <span data-draw="k" data-fmt="int" data-source="kpi" data-field="nmun" data-row="0">—</span> municípios</span></div>
+    </div>
+    <div class="pd-grid">
+      <div class="pd-card" id="card-mat">
+        <h2>Matrículas por formato de oferta</h2>
+        <div class="pd-legend"><span><i class="pd-sw" data-sw="0"></i>Presencial</span><span><i class="pd-sw" data-sw="1"></i>EaD</span><span><i class="pd-sw" data-sw="2"></i>Semipresencial (a partir de 2025)</span></div>
+        <div class="pd-chart" data-draw="ch-mat" data-source="serie"></div>
+      </div>
+      <div class="pd-card" id="card-ing">
+        <h2>Ingressantes por formato de oferta</h2>
+        <div class="pd-legend"><span><i class="pd-sw" data-sw="0"></i>Presencial</span><span><i class="pd-sw" data-sw="1"></i>EaD</span><span><i class="pd-sw" data-sw="2"></i>Semipresencial</span></div>
+        <div class="pd-chart" data-draw="ch-ing" data-source="serie"></div>
+      </div>
+      <div class="pd-card" id="card-pct">
+        <h2>Participação da EaD nas matrículas (%)</h2>
+        <p class="pd-note">A EaD passou a responder pela maioria das matrículas em Pedagogia a partir de 2016.</p>
+        <div class="pd-chart" data-draw="ch-pct" data-source="serie"></div>
+      </div>
+      <div class="pd-card" id="card-nmun">
+        <h2>Municípios com matrícula em Pedagogia</h2>
+        <div class="pd-legend"><span><i class="pd-sw" data-sw="0"></i>Presencial</span><span><i class="pd-sw" data-sw="1"></i>EaD (município do polo)</span><span><i class="pd-sw" data-sw="2"></i>Semipresencial</span></div>
+        <div class="pd-chart" data-draw="ch-nmun" data-source="nmunserie"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLUXO -->
+  <section class="pd-sec" id="fluxo" hidden>
+    <p class="pd-note">Taxa de desistência anual = (desvinculados + transferidos) ÷ (matrículas + trancados + desvinculados + transferidos) no ano. É um indicador transversal do Censo, diferente das taxas de trajetória por coorte do INEP.</p>
+    <div class="pd-grid">
+      <div class="pd-card" id="card-conc">
+        <h2>Concluintes por formato de oferta</h2>
+        <div class="pd-legend"><span><i class="pd-sw" data-sw="0"></i>Presencial</span><span><i class="pd-sw" data-sw="1"></i>EaD</span><span><i class="pd-sw" data-sw="2"></i>Semipresencial</span></div>
+        <div class="pd-chart" data-draw="ch-conc" data-source="serie"></div>
+      </div>
+      <div class="pd-card" id="card-des">
+        <h2>Taxa de desistência anual (%)</h2>
+        <div class="pd-legend"><span><i class="pd-sw" data-sw="0"></i>Presencial</span><span><i class="pd-sw" data-sw="1"></i>EaD</span><span><i class="pd-sw" data-sw="2"></i>Semipresencial</span></div>
+        <div class="pd-chart" data-draw="ch-des" data-source="serie"></div>
+      </div>
+      <div class="pd-card" id="card-ocup">
+        <h2>Ocupação das vagas: ingressantes ÷ vagas (%)</h2>
+        <p class="pd-note">Só para Brasil: no Censo, vagas de cursos EaD não são distribuídas por UF.</p>
+        <div class="pd-legend"><span><i class="pd-sw" data-sw="0"></i>Presencial</span><span><i class="pd-sw" data-sw="1"></i>EaD</span><span><i class="pd-sw" data-sw="2"></i>Semipresencial</span></div>
+        <div class="pd-chart" data-draw="ch-ocup" data-source="serie"></div>
+      </div>
+      <div class="pd-card" id="card-p25">
+        <h2>Ingressantes com 25 anos ou mais (%)</h2>
+        <p class="pd-note">A EaD atende um público mais velho, em geral já inserido no trabalho.</p>
+        <div class="pd-legend"><span><i class="pd-sw" data-sw="0"></i>Presencial</span><span><i class="pd-sw" data-sw="1"></i>EaD</span><span><i class="pd-sw" data-sw="2"></i>Semipresencial</span></div>
+        <div class="pd-chart" data-draw="ch-p25" data-source="serie"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERRITORIO -->
+  <section class="pd-sec" id="territorio" hidden>
+    <div class="pd-ctl" id="ctl-terr">
+      <label for="f-modmap">Formato
+        <select class="dash-select" id="f-modmap" data-param="modmap"><option value="0">Todos</option><option value="1">Presencial</option><option value="2">EaD</option><option value="3">Semipresencial</option></select>
+      </label>
+      <label for="f-metric">Indicador
+        <select class="dash-select" id="f-metric" data-param="metric"><option value="mat">Matrículas</option><option value="ing">Ingressantes</option><option value="conc">Concluintes</option><option value="des">Desistência anual (%)</option></select>
+      </label>
+      <label for="f-camada">Camada do mapa
+        <select class="dash-select" id="f-camada" data-param="camada"><option value="uf">UFs</option><option value="mun">Municípios (bolhas)</option></select>
+      </label>
+    </div>
+    <div class="pd-grid">
+      <div class="pd-card" id="card-mapa">
+        <h2>Distribuição geográfica no ano de referência</h2>
+        <p class="pd-note">Na EaD, o município é o do polo de apoio presencial. Bolhas proporcionais ao indicador (desistência usa matrículas).</p>
+        <div class="pd-chart tall" data-draw="map-uf" data-source="ufs munsel geo"></div>
+      </div>
+      <div class="pd-card" id="card-tbuf">
+        <h2>Indicadores por UF</h2>
+        <div class="pd-tw">
+          <table data-source="ufs" data-row-key="uf" id="tab-uf">
+            <thead><tr><th data-field="uf">UF</th><th data-field="mat">Matrículas</th><th data-field="ing">Ingressantes</th><th data-field="conc">Concluintes</th><th data-field="des">Desist. (%)</th><th data-field="nies">IES</th></tr></thead>
+            <tbody data-draw="tb-uf"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="pd-card" id="card-topmun">
+      <h2>Municípios com maior volume no indicador escolhido</h2>
+      <div class="pd-bars" data-draw="bars-mun" data-source="munsel"></div>
+    </div>
+  </section>
+
+  <!-- INSTITUICOES -->
+  <section class="pd-sec" id="instituicoes" hidden>
+    <div class="pd-ctl" id="ctl-inst">
+      <label for="f-modg">Formato
+        <select class="dash-select" id="f-modg" data-param="modg"><option value="2">EaD</option><option value="1">Presencial</option><option value="3">Semipresencial</option><option value="0">Todos</option></select>
+      </label>
+    </div>
+    <div class="pd-grid">
+      <div class="pd-card" id="card-grupos">
+        <h2>Maiores grupos econômicos por matrículas</h2>
+        <p class="pd-note">Grupos conforme a base societária da análise de exposição (CVM e QSA da Receita). Sem grupo identificado, vale a mantenedora.</p>
+        <div class="pd-bars" data-draw="bars-grupos" data-source="grupos"></div>
+      </div>
+      <div class="pd-card" id="card-concent">
+        <h2>Concentração das matrículas na rede privada</h2>
+        <div class="pd-legend"><span><i class="pd-sw" data-sw="0"></i>CR4 (%)</span><span><i class="pd-sw" data-sw="1"></i>CR8 (%)</span></div>
+        <div class="pd-chart" data-draw="ch-cr" data-source="conc"></div>
+        <p class="pd-note">HHI dos grupos no ano de referência: <b data-draw="hhi" data-source="conc" data-field="hhi">—</b> (acima de 1.500 indica concentração moderada).</p>
+      </div>
+    </div>
+    <div class="pd-card" id="card-iestab">
+      <h2>IES com mais matrículas no formato e ano escolhidos</h2>
+      <div class="pd-tw">
+        <table data-source="iestab" data-row-key="ies" id="tab-ies">
+          <thead><tr><th data-field="nome" class="tx">IES</th><th data-field="uf">UF sede</th><th data-field="grupo" class="tx">Grupo</th><th data-field="tipo" class="tx">Tipo de exposição</th><th data-field="mat">Matrículas</th><th data-field="share">Part. (%)</th><th data-field="ing">Ingressantes</th><th data-field="des">Desist. (%)</th><th data-field="nmun">Municípios</th></tr></thead>
+          <tbody data-draw="tb-ies"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CENARIO 2026 -->
+  <section class="pd-sec" id="cenario2026" hidden>
+    <p class="pd-lede" data-read lang="pt-BR">No recorte escolhido, havia <b data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_n" data-row="0" class="dash-skeleton">—</b> ofertas de Pedagogia EaD com matrícula em 2025 em IES privadas, contando cada curso em cada polo. Em agosto de 2026, <b data-draw="k" data-fmt="pct" data-source="kpi26" data-field="of_mant_pct" data-row="0" class="dash-skeleton">—</b> delas tinham substituta semipresencial da mesma IES no mesmo município, <b data-draw="k" data-fmt="pct" data-source="kpi26" data-field="of_polo_pct" data-row="0" class="dash-skeleton">—</b> no mesmo polo. Outras <b data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_enc" data-row="0" class="dash-skeleton">—</b> foram encerradas sem substituta da IES ou do grupo no município. <b data-draw="k" data-fmt="int" data-source="kpi26" data-field="mun_sem" data-row="0" class="dash-skeleton">—</b> dos <b data-draw="k" data-fmt="int" data-source="kpi26" data-field="mun_ead25" data-row="0" class="dash-skeleton">—</b> municípios com matrícula EaD em 2025 ficaram sem nenhuma oferta ativa de Pedagogia.</p>
+    <div class="pd-kpis">
+      <div class="pd-kpi" id="kpi26-semi"><span class="lab">Polos semipresenciais ativos de IES privadas</span><span class="val dash-skeleton" data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_semi" data-row="0">—</span><span class="sub"><span data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_novas" data-row="0">—</span> em municípios sem EaD prévia da IES</span></div>
+      <div class="pd-kpi" id="kpi26-mant"><span class="lab">Ofertas EaD 2025 com substituta semipresencial</span><span class="val dash-skeleton" data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_mant" data-row="0">—</span><span class="sub">no mesmo polo ou município</span></div>
+      <div class="pd-kpi" id="kpi26-enc"><span class="lab">Ofertas EaD 2025 encerradas sem substituta</span><span class="val dash-skeleton" data-draw="k" data-fmt="int" data-source="kpi26" data-field="of_enc" data-row="0">—</span><span class="sub"><span data-draw="k" data-fmt="int" data-source="kpi26" data-field="mat_enc" data-row="0">—</span> matrículas em 2025</span></div>
+      <div class="pd-kpi" id="kpi26-ing"><span class="lab">Ingressantes semipresenciais no Censo 2025</span><span class="val dash-skeleton" data-draw="k" data-fmt="int" data-source="kpi26" data-field="ing_semi25" data-row="0">—</span><span class="sub">EaD em 2025: <span data-draw="k" data-fmt="int" data-source="kpi26" data-field="ing_ead25" data-row="0">—</span></span></div>
+    </div>
+    <div class="pd-ctl" id="ctl-26">
+      <label for="f-tipo">Tipo de exposição da IES (tipologia k=4)
+        <select class="dash-select" id="f-tipo" data-param="tipo"><option value="">Todos</option><option>A. Plataformas capilarizadas</option><option>B. Diversificadas locais</option><option>C. Dependentes locais</option><option>D. Monoprodutoras EaD</option><option>E. Sem tipologia (fora da base 2024)</option></select>
+      </label>
+      <label for="f-semiini">Semipresencial considerado (e-MEC)
+        <select class="dash-select" id="f-semiini" data-param="semiini"><option value="">Todos os cursos em atividade</option><option value="ini">Só com data de início preenchida</option></select>
+      </label>
+    </div>
+    <p class="pd-note">Sem o Censo 2026 não há ingressantes nem matrículas semipresenciais de 2026: esta aba mostra só a situação das ofertas no e-MEC. Os números de semipresencial de 2025 vêm do Censo 2025.</p>
+    <div class="pd-grid">
+      <div class="pd-card" id="card-traj">
+        <h2>Destino das ofertas EaD de 2025</h2>
+        <p class="pd-note">Oferta = curso EaD de Pedagogia (código e-MEC) em um polo (código do endereço), com matrícula no Censo 2025. Destino segundo a oferta ativa no e-MEC em 16/08/2026; a confirmar com o Censo 2026.</p>
+        <div class="pd-bars" data-draw="bars-traj" data-source="destres"></div>
+        <p class="pd-note">Valores: número de ofertas e participação nas matrículas EaD de 2025.</p>
+      </div>
+      <div class="pd-card" id="card-trajtipo">
+        <h2>Destino das ofertas por tipo de exposição da IES</h2>
+        <div class="pd-legend"><span><i class="pd-sw" data-sw="0"></i>O1 mesmo polo</span><span><i class="pd-sw" data-sw="2"></i>O2 outro polo do município</span><span><i class="pd-sw" data-sw="1"></i>O3 presencial</span><span><i class="pd-sw" data-sw="3"></i>O4 outra IES do grupo</span><span><i class="pd-sw" data-sw="4"></i>O5 encerrada no local</span><span><i class="pd-sw crit"></i>O6 IES saiu</span></div>
+        <div class="pd-bars" data-draw="bars-trajtipo" data-source="desttipo"></div>
+        <p class="pd-note">Entre parênteses, o número de ofertas EaD de 2025 do tipo. O tipo C é puxado por uma IES do grupo Vitru cujas ofertas passaram a outra IES do grupo.</p>
+      </div>
+      <div class="pd-card" id="card-map26">
+        <h2>O que aconteceu com os municípios que tinham Pedagogia EaD</h2>
+        <div class="pd-legend"><span><i class="pd-sw" data-sw="0"></i>Semipresencial e presencial</span><span><i class="pd-sw" data-sw="2"></i>Só semipresencial</span><span><i class="pd-sw" data-sw="1"></i>Só presencial</span><span><i class="pd-sw crit"></i>Sem oferta ativa em 2026</span></div>
+        <div class="pd-chart tall" data-draw="map-26" data-source="mun26 geo"></div>
+        <p class="pd-note">Bolhas proporcionais às matrículas EaD de 2025 (todas as redes). Oferta ativa = curso "Em atividade" no e-MEC; o seletor acima define se entram os semipresenciais ainda sem data de início.</p>
+      </div>
+      <div class="pd-card" id="card-cen26">
+        <h2>Municípios com Pedagogia EaD em 2025, por situação em 2026</h2>
+        <div class="pd-bars" data-draw="bars-cen26" data-source="cen26"></div>
+        <p class="pd-note">Valores: número de municípios; ao lado, as matrículas EaD de 2025 nesses municípios.</p>
+      </div>
+      <div class="pd-card" id="card-scatter">
+        <h2>Ofertas por IES: polos EaD em 2025 e polos semipresenciais em 2026</h2>
+        <p class="pd-note">Cada ponto é uma IES privada com EaD em 2025, colorida pela trajetória da IES. Acima da diagonal, a IES tem mais polos semipresenciais do que tinha polos EaD.</p>
+        <div class="pd-chart tall" data-draw="ch-scatter" data-source="traj"></div>
+      </div>
+      <div class="pd-card" id="card-oferta">
+        <h2>Situação dos cursos de Pedagogia: Censo 2025 × e-MEC 2026</h2>
+        <div class="pd-tw">
+          <table data-source="oferta" data-row-key="fonte,mod,sit,rede" id="tab-oferta">
+            <thead><tr><th data-field="fonte">Fonte</th><th data-field="mod" class="tx">Formato</th><th data-field="sit" class="tx">Situação</th><th data-field="rede" class="tx">Rede</th><th data-field="cursos">Cursos</th></tr></thead>
+            <tbody data-draw="tb-oferta"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METODO -->
+  <section class="pd-sec" id="metodo" hidden>
+    <details open>
+      <summary>Recorte e indicadores</summary>
+      <ul>
+        <li>Curso: Pedagogia, rótulo CINE 0113P01, graduação. Inclui todas as redes; o filtro "Rede" separa pública, privada com e sem fins lucrativos.</li>
+        <li>2009–2024: tabela de cursos do Censo. Matrículas, ingressantes e concluintes somam as linhas presenciais (dimensão 1), EaD por município do polo (2) e no exterior (4). Vagas e inscritos dos cursos EaD estão só na linha Brasil (3).</li>
+        <li>2025: novo formato do INEP (tabelas aluno e curso). O território vem do nível local de oferta; o perfil dos ingressantes (idade, sexo, financiamento) vem do nível curso, pois o INEP suprime células com até três alunos no nível local, e é rateado pelos locais conforme os ingressantes.</li>
+        <li>A partir de 2025 a variável de modalidade passa a representar o formato de oferta, com a categoria 3 (semipresencial) criada pelo Decreto nº 12.456/2025.</li>
+        <li>Matrícula = alunos cursando ou formados no ano. Desistência anual = (desvinculados + transferidos para outro curso) ÷ total de vínculos no ano, excluídos os falecidos.</li>
+        <li>Municípios atendidos na EaD são os municípios de polo com matrícula; o número de polos dentro do município não é observável no Censo.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Cenário pós-Decreto: ofertas e trajetórias</summary>
+      <ul>
+        <li>Unidade de análise: a oferta, isto é, o curso EaD de Pedagogia de uma IES privada em um polo (código e-MEC do curso × código do local de oferta), com matrícula no Censo 2025, o último ano de ingresso sob a regra anterior. Os códigos de polo do Censo 2025 coincidem com os códigos de endereço do e-MEC.</li>
+        <li>Destino em 2026 (e-MEC de 16/08/2026, cursos "Em atividade"; pelo seletor, todos ou só os polos semipresenciais com data de início de funcionamento preenchida): O1, a mesma IES tem Pedagogia semipresencial no mesmo polo; O2, no mesmo município, em outro polo; O3, a mesma IES tem Pedagogia presencial no município; O4, outra IES do mesmo grupo econômico tem oferta semipresencial ou presencial no município; O5, a oferta foi encerrada no local, mas a IES mantém Pedagogia em outros lugares; O6, a IES não tem nenhuma Pedagogia ativa.</li>
+        <li>Não há dados de ingresso ou matrícula de 2026: o semipresencial de 2026 aparece só como situação de oferta no e-MEC. Novas ofertas: polos semipresenciais de IES privadas em municípios onde a IES não tinha Pedagogia EaD em 2025.</li>
+        <li>A trajetória da IES (T1 a T6, Quadro 4 do projeto) aparece só no gráfico de dispersão, como atributo da IES. Tipologia k=4, grupos econômicos e IGC vêm da análise de exposição (base 2024); IES fora dela aparecem como "Sem tipologia".</li>
+        <li>Situação dos municípios: cruzamento das matrículas EaD de 2025 (todas as redes) com os endereços de oferta ativos no e-MEC.</li>
+      </ul>
+    </details>
+  </section>
+</div>
+<p class="foot">Painel estático gerado a partir dos microdados do Censo da Educação Superior (INEP) e do cadastro e-MEC. Código e método: <a href="https://github.com/vilardani/censo_EAD_pedagogia">github.com/vilardani/censo_EAD_pedagogia</a>.</p>
+</div>
+<script>
+window.dash = (() => {
+  const FILES = {"nacional": "nacional.csv", "iesuf": "ies_uf.csv", "munof": "municipios_oferta.csv", "ies": "ies.csv", "muncoord": "municipios_coord.csv", "traj": "trajetorias_2026.csv", "mun26": "municipios_2026.csv", "oferta": "oferta_cursos.csv", "ofertas": "ofertas_2026.csv", "geo": "uf_geo.json"};
+  const store = {}, calcs = {}, draws = [], hooks = []; let ver = 0; let params = {"ano": 2025, "local": "", "rede": "", "modmap": "0", "metric": "mat", "camada": "uf", "modg": "2", "tipo": "", "semiini": ""};
+  const cache = {};
+  const conv = (rows) => rows;
+  Object.entries(FILES).forEach(([id, f]) => { store[id] = {status: 'loading', data: []};
+    fetch('data/' + f).then((r) => { if (!r.ok) throw new Error(r.status); return f.endsWith('.json') ? r.json() : r.text(); })
+      .then((x) => { store[id] = {status: 'ok', data: typeof x === 'string' ? d3.csvParse(x) : x}; ver++; render(); })
+      .catch(() => { store[id] = {status: 'error', data: []}; ver++; render(); }); });
+  function data(id) {
+    if (store[id]) return store[id];
+    const c = calcs[id]; if (!c) return {status: 'missing', data: []};
+    const key = ver + '|' + JSON.stringify(params);
+    if (cache[id] && cache[id].key === key) return cache[id].val;
+    const ins = c.inputs.map(data); let val;
+    const bad = ins.find((d) => d.status !== 'ok');
+    if (bad) val = {status: bad.status, data: null};
+    else { try { val = {status: 'ok', data: c.fn(...ins.map((d) => d.data))}; } catch (e) { console.error(id, e); val = {status: 'error', data: null}; } }
+    cache[id] = {key, val}; return val;
+  }
+  function render() {
+    hooks.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } });
+    draws.forEach(([name, fn]) => document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+      if (el.closest('[hidden]')) return; try { fn(el); } catch (e) { console.error(name, e); } }));
+  }
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+  return {
+    colors: ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)'],
+    data, calc: (id, c) => { calcs[id] = c; }, loader: () => {},
+    draw: (name, fn) => { if (fn) draws.push([name, typeof fn === 'function' ? fn : (el) => fn.update(el, fn.mount && fn.mount(el))]); else render(); },
+    onData: (fn) => { hooks.push(fn); }, params: () => Object.assign({}, params),
+    setParams: (o) => { params = Object.assign({}, params, o); render(); }, resetParams: () => { params = {"ano": 2025, "local": "", "rede": "", "modmap": "0", "metric": "mat", "camada": "uf", "modg": "2", "tipo": "", "semiini": ""}; render(); },
+    setLink: (id) => { try { history.replaceState(null, '', '#' + id); } catch (e) {} render(); }, refresh: () => {},
+    _render: render
+  };
+})();
+</script>
+<script>
+const PD = window.PD = {};
+PD.REG = {N:'RO AC AM RR PA AP TO', NE:'MA PI CE RN PB PE AL SE BA', SE:'MG ES RJ SP', S:'PR SC RS', CO:'MS MT GO DF'};
+PD.UF2REG = {}; Object.entries(PD.REG).forEach(([r,l]) => l.split(' ').forEach(u => { PD.UF2REG[u] = r; }));
+PD.UFS = Object.keys(PD.UF2REG);
+PD.CODE = {11:'RO',12:'AC',13:'AM',14:'RR',15:'PA',16:'AP',17:'TO',21:'MA',22:'PI',23:'CE',24:'RN',25:'PB',26:'PE',27:'AL',28:'SE',29:'BA',31:'MG',32:'ES',33:'RJ',35:'SP',41:'PR',42:'SC',43:'RS',50:'MS',51:'MT',52:'GO',53:'DF'};
+PD.inLocal = (uf, loc) => !loc || (loc.startsWith('R:') ? PD.UF2REG[uf] === loc.slice(2) : uf === loc);
+PD.inRede = (rc, rd) => !rd || (rd === 'PRIV' ? rc !== 'PUB' : rc === rd);
+PD.munUF = (m) => PD.CODE[String(m).slice(0, 2)];
+PD.desist = (o) => { const den = o.mat + o.tranc + o.desv + o.transf; return den > 0 ? Math.round(1000 * (o.desv + o.transf) / den) / 10 : null; };
+PD.MODN = {1:'Presencial', 2:'EaD', 3:'Semipresencial'};
+const L = d3.formatLocale({decimal: ',', thousands: '.', grouping: [3], currency: ['R$', '']});
+PD.f = {
+  int: (v) => v == null ? '—' : L.format(',d')(Math.round(v)),
+  pct: (v) => v == null ? '—' : L.format(',.1f')(v) + '%',
+  var: (v) => v == null ? '—' : (v > 0 ? '+' : '') + L.format(',.1f')(v) + '%',
+  absvar: (v) => v == null ? '—' : L.format(',.1f')(Math.abs(v)) + '%',
+  ano: (v) => v == null ? '—' : String(v),
+  dec: (v) => v == null ? '—' : L.format(',.0f')(v),
+  short: (v) => v >= 1e6 ? L.format(',.1f')(v / 1e6) + ' mi' : v >= 1e3 ? L.format(',.0f')(v / 1e3) + ' mil' : L.format(',d')(Math.round(v))
+};
+PD.col = (i) => dash.colors[i % dash.colors.length];
+PD.TRAJC = {'T1': () => PD.col(0), 'T2': () => PD.col(4), 'T3': () => PD.col(1), 'T6': () => PD.col(3), 'T4/T5': () => 'var(--cds-chart-status-critical)'};
+PD.SITC = {'Semipresencial e presencial': () => PD.col(0), 'Só semipresencial': () => PD.col(2), 'Só presencial': () => PD.col(1), 'Sem oferta ativa em 2026': () => 'var(--cds-chart-status-critical)', 'Novo (sem EaD em 2025)': () => 'var(--cds-chart-muted)'};
+
+/* ---------- calcs ---------- */
+dash.calc('serie', {inputs: ['iesuf', 'nacional'], title: 'Série anual por formato (filtros de local e rede)',
+  description: 'Soma dos cursos de Pedagogia por ano e formato; taxas em %. Ocupação de vagas só para Brasil.',
+  fn: (iesuf, nacional) => {
+    const p = dash.params(); const K = ['ing', 'mat', 'conc', 'tranc', 'desv', 'transf', 'ing25']; const acc = {};
+    for (const r of iesuf) {
+      if (!PD.inLocal(r.uf, p.local) || !PD.inRede(r.rc, p.rede)) continue;
+      const k = r.ano + '|' + r.mod; const a = acc[k] || (acc[k] = {ing:0,mat:0,conc:0,tranc:0,desv:0,transf:0,ing25:0});
+      for (const f of K) a[f] += +r[f];
+    }
+    const vag = {};
+    if (!p.local) for (const r of nacional) { if (!PD.inRede(r.rc, p.rede)) continue; const k = r.ano + '|' + r.mod; vag[k] = (vag[k] || 0) + (+r.vagas); }
+    const out = [];
+    for (let y = 2009; y <= 2025; y++) {
+      const row = {ano: y}; let mt = 0, me = 0, it = 0, ct = 0;
+      for (const m of [1, 2, 3]) {
+        const a = acc[y + '|' + m]; const has = !!a && (a.mat + a.ing) > 0; const z = m === 3 && y < 2025 ? null : 0;
+        row['mat' + m] = has ? a.mat : z; row['ing' + m] = has ? a.ing : z; row['conc' + m] = has ? a.conc : z;
+        row['des' + m] = has ? PD.desist(a) : null;
+        row['p25_' + m] = has && a.ing > 0 ? Math.round(1000 * a.ing25 / a.ing) / 10 : null;
+        row['ocup' + m] = has && vag[y + '|' + m] > 0 ? Math.round(1000 * a.ing / vag[y + '|' + m]) / 10 : null;
+        if (has) { mt += a.mat; it += a.ing; ct += a.conc; if (m === 2) me += a.mat; }
+      }
+      row.mat = mt; row.ing = it; row.conc = ct; row.pctead = mt > 0 ? Math.round(1000 * me / mt) / 10 : null;
+      out.push(row);
+    }
+    return out;
+  }});
+
+dash.calc('kpi', {inputs: ['serie', 'iesuf', 'munof'], title: 'Indicadores do ano de referência',
+  description: 'Valores do ano escolhido e variação percentual sobre o ano anterior; IES e municípios com matrícula.',
+  fn: (serie, iesuf, munof) => {
+    const p = dash.params(); const y = Number(p.ano) || 2025;
+    const cur = serie.find((r) => r.ano === y), prev = serie.find((r) => r.ano === y - 1);
+    if (!cur) return [];
+    const v = (a, b) => (b > 0 ? Math.round(1000 * (a - b) / b) / 10 : null);
+    const ies = new Set();
+    for (const r of iesuf) { if (+r.ano !== y || +r.mat <= 0 || !PD.inLocal(r.uf, p.local) || !PD.inRede(r.rc, p.rede)) continue; ies.add(r.ies); }
+    const mun = new Set();
+    for (const r of munof) { if (+r.ano !== y || +r.mat <= 0 || !PD.inRede(r.rc, p.rede) || !PD.inLocal(PD.munUF(r.mun), p.local)) continue; mun.add(r.mun); }
+    return [{ano: y, mat: cur.mat, mat_var: prev ? v(cur.mat, prev.mat) : null, ing: cur.ing, ing_var: prev ? v(cur.ing, prev.ing) : null,
+      conc: cur.conc, conc_var: prev ? v(cur.conc, prev.conc) : null, pctead: cur.pctead, des_ead: cur.des2, des_pres: cur.des1,
+      mat_semi: cur.mat3 || 0, nies: ies.size, nmun: mun.size}];
+  }});
+
+dash.calc('nmunserie', {inputs: ['munof'], title: 'Municípios com matrícula por ano e formato',
+  description: 'Contagem de municípios distintos com matrícula > 0, no local e rede escolhidos.',
+  fn: (munof) => {
+    const p = dash.params(); const s = {};
+    for (const r of munof) {
+      if (+r.mat <= 0 || !PD.inRede(r.rc, p.rede) || !PD.inLocal(PD.munUF(r.mun), p.local)) continue;
+      const k = r.ano + '|' + r.mod; (s[k] || (s[k] = new Set())).add(r.mun);
+    }
+    const out = [];
+    for (let y = 2009; y <= 2025; y++) out.push({ano: y, n1: (s[y + '|1'] || new Set()).size, n2: (s[y + '|2'] || new Set()).size, n3: y < 2025 ? null : (s[y + '|3'] || new Set()).size});
+    return out;
+  }});
+
+dash.calc('ufs', {inputs: ['iesuf'], title: 'Indicadores por UF no ano de referência',
+  description: 'Soma por UF do local de oferta, no formato e rede escolhidos.',
+  fn: (iesuf) => {
+    const p = dash.params(); const y = Number(p.ano) || 2025; const mod = String(p.modmap ?? '0'); const acc = {};
+    for (const r of iesuf) {
+      if (+r.ano !== y || (mod !== '0' && String(r.mod) !== mod) || !PD.inRede(r.rc, p.rede) || !PD.UF2REG[r.uf]) continue;
+      const a = acc[r.uf] || (acc[r.uf] = {uf: r.uf, mat: 0, ing: 0, conc: 0, tranc: 0, desv: 0, transf: 0, ies: new Set()});
+      a.mat += +r.mat; a.ing += +r.ing; a.conc += +r.conc; a.tranc += +r.tranc; a.desv += +r.desv; a.transf += +r.transf; if (+r.mat > 0) a.ies.add(r.ies);
+    }
+    return PD.UFS.map((u) => { const a = acc[u]; return a ? {uf: u, mat: a.mat, ing: a.ing, conc: a.conc, des: PD.desist(a), nies: a.ies.size} : {uf: u, mat: 0, ing: 0, conc: 0, des: null, nies: 0}; })
+      .sort((a, b) => b.mat - a.mat);
+  }});
+
+dash.calc('munsel', {inputs: ['munof', 'muncoord'], title: 'Indicadores por município no ano de referência',
+  description: 'Soma por município do local de oferta (polo, na EaD), no formato, rede e local escolhidos.',
+  fn: (munof, muncoord) => {
+    const p = dash.params(); const y = Number(p.ano) || 2025; const mod = String(p.modmap ?? '0'); const acc = {};
+    for (const r of munof) {
+      if (+r.ano !== y || (mod !== '0' && String(r.mod) !== mod) || !PD.inRede(r.rc, p.rede) || !PD.inLocal(PD.munUF(r.mun), p.local)) continue;
+      const a = acc[r.mun] || (acc[r.mun] = {mat: 0, ing: 0, conc: 0, nies: 0});
+      a.mat += +r.mat; a.ing += +r.ing; a.conc += +r.conc; a.nies += +r.nies;
+    }
+    const out = [];
+    for (const c of muncoord) { const a = acc[c.mun]; if (!a || (a.mat + a.ing + a.conc) <= 0) continue; out.push({mun: c.mun, nome: c.nome, uf: c.uf, lat: +c.lat, lon: +c.lon, mat: a.mat, ing: a.ing, conc: a.conc, nies: a.nies}); }
+    return out.sort((a, b) => b.mat - a.mat);
+  }});
+
+dash.calc('grupos', {inputs: ['iesuf', 'ies'], title: 'Matrículas por grupo econômico',
+  description: 'Soma das matrículas das IES de cada grupo no ano, formato, local e rede escolhidos; 15 maiores.',
+  fn: (iesuf, ies) => {
+    const p = dash.params(); const y = Number(p.ano) || 2025; const mod = String(p.modg ?? '2'); const g = {}; ies.forEach((r) => { g[r.id] = r.grupo; });
+    const acc = {}; let tot = 0;
+    for (const r of iesuf) {
+      if (+r.ano !== y || (mod !== '0' && String(r.mod) !== mod) || !PD.inRede(r.rc, p.rede) || !PD.inLocal(r.uf, p.local)) continue;
+      const k = g[r.ies] || ('IES ' + r.ies); const a = acc[k] || (acc[k] = {grupo: k, mat: 0, ing: 0, s: new Set()});
+      a.mat += +r.mat; a.ing += +r.ing; if (+r.mat > 0) a.s.add(r.ies); tot += +r.mat;
+    }
+    return Object.values(acc).filter((a) => a.mat > 0).sort((a, b) => b.mat - a.mat).slice(0, 15)
+      .map((a) => ({grupo: a.grupo, mat: a.mat, ing: a.ing, nies: a.s.size, share: tot > 0 ? Math.round(1000 * a.mat / tot) / 10 : null}));
+  }});
+
+dash.calc('conc', {inputs: ['iesuf', 'ies'], title: 'Concentração por grupo econômico na rede privada',
+  description: 'CR4 e CR8: participação dos 4 e 8 maiores grupos nas matrículas privadas do formato e local escolhidos; HHI = soma dos quadrados das participações (%).',
+  fn: (iesuf, ies) => {
+    const p = dash.params(); const mod = String(p.modg ?? '2'); const g = {}; ies.forEach((r) => { g[r.id] = r.grupo; });
+    const acc = {};
+    for (const r of iesuf) {
+      if (r.rc === 'PUB' || (mod !== '0' && String(r.mod) !== mod) || !PD.inLocal(r.uf, p.local)) continue;
+      const y = +r.ano; const k = g[r.ies] || ('IES ' + r.ies); const a = acc[y] || (acc[y] = {});
+      a[k] = (a[k] || 0) + (+r.mat);
+    }
+    const out = [];
+    for (let y = 2009; y <= 2025; y++) {
+      const a = acc[y]; if (!a) continue; const v = Object.values(a).filter((x) => x > 0).sort((x, z) => z - x); const t = d3.sum(v); if (!t) continue;
+      const sh = v.map((x) => 100 * x / t);
+      out.push({ano: y, cr4: Math.round(10 * d3.sum(sh.slice(0, 4))) / 10, cr8: Math.round(10 * d3.sum(sh.slice(0, 8))) / 10, hhi: Math.round(d3.sum(sh, (s) => s * s)), ngrupos: v.length});
+    }
+    return out;
+  }});
+
+dash.calc('iestab', {inputs: ['iesuf', 'ies'], title: 'IES com mais matrículas',
+  description: 'As 40 IES com mais matrículas no ano, formato, local e rede escolhidos.',
+  fn: (iesuf, ies) => {
+    const p = dash.params(); const y = Number(p.ano) || 2025; const mod = String(p.modg ?? '2'); const I = {}; ies.forEach((r) => { I[r.id] = r; });
+    const acc = {}; let tot = 0;
+    for (const r of iesuf) {
+      if (+r.ano !== y || (mod !== '0' && String(r.mod) !== mod) || !PD.inRede(r.rc, p.rede) || !PD.inLocal(r.uf, p.local)) continue;
+      const a = acc[r.ies] || (acc[r.ies] = {mat: 0, ing: 0, conc: 0, tranc: 0, desv: 0, transf: 0, nmun: 0});
+      for (const f of ['mat', 'ing', 'conc', 'tranc', 'desv', 'transf', 'nmun']) a[f] += +r[f]; tot += +r.mat;
+    }
+    return Object.entries(acc).filter(([, a]) => a.mat > 0).sort((x, z) => z[1].mat - x[1].mat).slice(0, 40).map(([id, a]) => {
+      const i = I[id] || {};
+      return {ies: id, nome: i.nome || ('IES ' + id), uf: i.uf || '', grupo: i.grupo || '', tipo: i.tipo || '', mat: a.mat, share: tot > 0 ? Math.round(1000 * a.mat / tot) / 10 : null, ing: a.ing, des: PD.desist(a), nmun: a.nmun};
+    });
+  }});
+
+PD.DEST = [['O1', 'O1 · Semipresencial no mesmo polo'], ['O2', 'O2 · Semipresencial em outro polo do município'], ['O3', 'O3 · Presencial da IES no município'], ['O4', 'O4 · Outra IES do grupo no município'], ['O5', 'O5 · Encerrada no local; IES segue em outros'], ['O6', 'O6 · Encerrada; IES saiu da Pedagogia']];
+PD.dk = (p) => (p.semiini === 'ini' ? 'destino_ini' : 'destino');
+PD.sk = (p) => (p.semiini === 'ini' ? 'situacao_ini' : 'situacao');
+PD.DESTC = {O1: () => PD.col(0), O2: () => PD.col(2), O3: () => PD.col(1), O4: () => PD.col(3), O5: () => PD.col(4), O6: () => 'var(--cds-chart-status-critical)'};
+dash.calc('destres', {inputs: ['ofertas'], title: 'Destino das ofertas EaD de 2025',
+  description: 'Ofertas (curso EaD × polo) com matrícula no Censo 2025 em IES privadas, por destino no e-MEC de ago/2026, no local e tipo escolhidos.',
+  fn: (ofertas) => {
+    const p = dash.params(); const dk = PD.dk(p); const rows = ofertas.filter((r) => r.destino !== 'N' && PD.inLocal(r.uf, p.local) && (!p.tipo || r.tipo === p.tipo));
+    const n = rows.length, m = d3.sum(rows, (r) => +r.mat25);
+    return PD.DEST.map(([k, lab]) => { const x = rows.filter((r) => r[dk] === k); const mm = d3.sum(x, (r) => +r.mat25);
+      return {destino: k, rotulo: lab, nof: x.length, pct_of: n ? Math.round(1000 * x.length / n) / 10 : 0, mat25: mm, pct_mat: m ? Math.round(1000 * mm / m) / 10 : 0}; });
+  }});
+
+dash.calc('desttipo', {inputs: ['ofertas'], title: 'Destino das ofertas por tipo de exposição',
+  description: 'Distribuição percentual das ofertas EaD de 2025 de cada tipo de IES entre os destinos, no local escolhido.',
+  fn: (ofertas) => {
+    const p = dash.params(); const dk = PD.dk(p);
+    return ['A. Plataformas capilarizadas', 'B. Diversificadas locais', 'C. Dependentes locais', 'D. Monoprodutoras EaD', 'E. Sem tipologia (fora da base 2024)'].map((t) => {
+      const x = ofertas.filter((r) => r.destino !== 'N' && r.tipo === t && PD.inLocal(r.uf, p.local)); const n = x.length;
+      const c = (k) => (n ? Math.round(1000 * x.filter((r) => r[dk] === k).length / n) / 10 : 0);
+      return {tipo: t, n, o1: c('O1'), o2: c('O2'), o3: c('O3'), o4: c('O4'), o5: c('O5'), o6: c('O6')};
+    });
+  }});
+
+PD.SIT = ['Semipresencial e presencial', 'Só semipresencial', 'Só presencial', 'Sem oferta ativa em 2026', 'Novo (sem EaD em 2025)'];
+dash.calc('cen26', {inputs: ['mun26'], title: 'Municípios por situação da oferta em 2026',
+  description: 'Municípios com matrícula de Pedagogia EaD em 2025 (e novos com semipresencial), pela oferta ativa no e-MEC em ago/2026, no local escolhido.',
+  fn: (mun26) => {
+    const p = dash.params(); const sk = PD.sk(p); const rows = mun26.filter((r) => PD.inLocal(r.uf, p.local));
+    return PD.SIT.map((s) => { const x = rows.filter((r) => r[sk] === s); return {situacao: s, nmun: x.length, mat_ead25: d3.sum(x, (r) => +r.mat_ead25)}; });
+  }});
+
+dash.calc('kpi26', {inputs: ['ofertas', 'mun26', 'serie'], title: 'Indicadores do cenário pós-Decreto',
+  description: 'Contagem de ofertas (curso × polo) por destino, no local e tipo escolhidos, e dos municípios com EaD em 2025 sem oferta ativa em 2026.',
+  fn: (ofertas, mun26, serie) => {
+    const p = dash.params(); const o = ofertas.filter((r) => PD.inLocal(r.uf, p.local) && (!p.tipo || r.tipo === p.tipo));
+    const dk = PD.dk(p); const base = o.filter((r) => r.destino !== 'N'); const n = base.length;
+    const cnt = (ks) => base.filter((r) => ks.includes(r[dk])).length;
+    const enc = base.filter((r) => r[dk] === 'O5' || r[dk] === 'O6');
+    const m = mun26.filter((r) => PD.inLocal(r.uf, p.local) && +r.mat_ead25 > 0); const sem = m.filter((r) => r[PD.sk(p)] === 'Sem oferta ativa em 2026');
+    const s25 = serie.find((r) => r.ano === 2025) || {};
+    return [{of_n: n, of_mant: cnt(['O1', 'O2']), of_mant_pct: n ? Math.round(1000 * cnt(['O1', 'O2']) / n) / 10 : null,
+      of_polo_pct: n ? Math.round(1000 * cnt(['O1']) / n) / 10 : null, of_enc: enc.length, mat_enc: d3.sum(enc, (r) => +r.mat25),
+      of_novas: o.filter((r) => r[dk] === 'N').length, of_semi: cnt(['O1']) + o.filter((r) => r[dk] === 'N').length,
+      mun_ead25: m.length, mun_sem: sem.length, ing_semi25: s25.ing3 || 0, ing_ead25: s25.ing2 || 0}];
+  }});
+
+/* ---------- desenho ---------- */
+PD.fail = (el, st) => { el.replaceChildren(); const p = document.createElement('p'); p.className = 'pd-err'; p.textContent = st === 'error' ? 'Não foi possível carregar estes dados.' : 'Sem dados para o recorte escolhido.'; el.appendChild(p); };
+PD.ok = (el, ids) => { for (const id of ids) { const d = dash.data(id); if (d.status !== 'ok') { if (d.status === 'loading') { el.replaceChildren(); el.textContent = '—'; el.classList.add('dash-skeleton'); } else { el.classList.remove('dash-skeleton'); PD.fail(el, d.status); } return null; } } el.classList.remove('dash-skeleton'); return ids.map((id) => dash.data(id).data); };
+
+PD.tip = (wrap) => { const t = document.createElement('div'); t.className = 'pd-tip'; t.hidden = true; wrap.appendChild(t); return {
+  show(html, x, y) { t.replaceChildren(); html.forEach((line) => { const d = document.createElement('div'); line.forEach(([txt, b]) => { const s = document.createElement(b ? 'b' : 'span'); s.textContent = txt; d.appendChild(s); }); t.appendChild(d); }); t.hidden = false;
+    const W = wrap.clientWidth; const tw = t.offsetWidth; t.style.left = Math.max(0, Math.min(W - tw, x + 12)) + 'px'; t.style.top = Math.max(0, y - 10) + 'px'; },
+  hide() { t.hidden = true; } }; };
+
+PD.line = (el, rows, o) => {
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), H = o.h || 240, m = {t: 14, r: 14, b: 26, l: 0};
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', o.aria);
+  const vals = rows.flatMap((r) => o.series.map((s) => r[s.k])).filter((v) => v != null && isFinite(v));
+  const y = d3.scaleLinear().domain([0, (o.max || d3.max(vals) || 1)]).nice().range([H - m.b, m.t]);
+  const ticks = y.ticks(5); const tmp = svg.append('text').attr('class', 'pd-tick'); let lw = 0;
+  ticks.forEach((t) => { tmp.text(o.fmt(t)); lw = Math.max(lw, tmp.node().getComputedTextLength()); }); tmp.remove(); m.l = lw + 8;
+  const x = d3.scaleLinear().domain(d3.extent(rows, (r) => r.ano)).range([m.l + 4, W - m.r]);
+  svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('class', 'pd-tick').attr('x', m.l - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text(o.fmt);
+  const step = W < 460 ? 4 : 2; const xt = d3.range(2009, 2026).filter((a) => (a - 2009) % step === 0 || a === 2025);
+  svg.append('g').selectAll('text').data(xt).join('text').attr('class', 'pd-tick').attr('x', x).attr('y', H - 6).attr('text-anchor', (d) => d === 2025 ? 'end' : d === 2009 ? 'start' : 'middle').text((d) => d);
+  if (o.marker !== false) { const xm = x(2025); svg.append('line').attr('x1', xm).attr('x2', xm).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
+    svg.append('text').attr('class', 'pd-tick').attr('x', xm - 4).attr('y', m.t + 2).attr('text-anchor', 'end').text('Decreto 12.456'); }
+  o.series.forEach((s) => {
+    const ln = d3.line().defined((d) => d[s.k] != null).x((d) => x(d.ano)).y((d) => y(d[s.k]));
+    svg.append('path').datum(rows).attr('d', ln).style('fill', 'none').style('stroke', s.c).style('stroke-width', 2);
+    svg.append('g').selectAll('circle').data(rows.filter((d) => d[s.k] != null)).join('circle').attr('cx', (d) => x(d.ano)).attr('cy', (d) => y(d[s.k])).attr('r', (d, i, a) => i === a.length - 1 ? 3.5 : 2).style('fill', s.c);
+  });
+  const tip = PD.tip(el); const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)').style('opacity', 0);
+  svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).style('fill', 'transparent')
+    .on('pointermove', (ev) => { const [px, py] = d3.pointer(ev); const a = Math.round(x.invert(px)); const r = rows.find((d) => d.ano === a); if (!r) return;
+      guide.attr('x1', x(a)).attr('x2', x(a)).style('opacity', 1);
+      tip.show([[[String(a), true]], ...o.series.filter((s) => r[s.k] != null).map((s) => [[s.label + ': '], [o.tfmt(r[s.k]), true]])], x(a), py); })
+    .on('pointerleave', () => { tip.hide(); guide.style('opacity', 0); });
+};
+
+PD.bars = (el, rows, o) => {
+  el.replaceChildren(); const mx = o.max || d3.max(rows, (r) => r[o.v]) || 1;
+  rows.forEach((r) => {
+    const b = document.createElement('div'); b.className = 'pd-bar';
+    const n = document.createElement('span'); n.className = 'nm'; n.textContent = r[o.label]; n.title = r[o.label];
+    const tr = document.createElement('span'); tr.className = 'tr';
+    (o.stack || [{k: o.v, c: o.c}]).forEach((s) => { const f = document.createElement('span'); f.className = 'fl'; f.style.width = (100 * (r[s.k] || 0) / mx) + '%'; f.style.background = typeof s.c === 'function' ? s.c(r) : s.c; tr.appendChild(f); });
+    const v = document.createElement('span'); v.className = 'vl'; v.textContent = o.fmt(r);
+    b.append(n, tr, v); el.appendChild(b);
+  });
+};
+
+PD.geoFC = (g) => ({type: 'FeatureCollection', features: g.features.map((f) => ({type: 'Feature', properties: {uf: f.uf, nome: f.nome}, geometry: {type: 'MultiPolygon', coordinates: f.c}}))});
+PD.mapBase = (el, geo, aria) => {
+  el.replaceChildren(); const W = Math.max(280, el.clientWidth); const fc = PD.geoFC(geo);
+  const H = Math.min(560, Math.round(W * 0.95));
+  const proj = d3.geoIdentity().reflectY(true).fitSize([W, H], fc); const path = d3.geoPath(proj);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', aria);
+  return {svg, path, proj, fc, W, H};
+};
+
+/* números do texto e dos cartões */
+dash.draw('k', (el) => {
+  const d = dash.data(el.dataset.source); const f = PD.f[el.dataset.fmt] || PD.f.int;
+  if (d.status !== 'ok' || !d.data || !d.data.length) { el.textContent = '—'; if (d.status !== 'loading') el.classList.remove('dash-skeleton'); return; }
+  el.classList.remove('dash-skeleton'); el.textContent = f(d.data[0][el.dataset.field]);
+});
+dash.draw('kdir', (el) => { const d = dash.data('kpi'); const v = d.status === 'ok' && d.data.length ? d.data[0].ing_var : null;
+  el.textContent = v == null ? '—' : v > 0.5 ? 'cresceram' : v < -0.5 ? 'caíram' : 'ficaram estáveis, variando'; });
+
+const C3 = () => [{k: 1, label: 'Presencial', c: PD.col(0)}, {k: 2, label: 'EaD', c: PD.col(1)}, {k: 3, label: 'Semipresencial', c: PD.col(2)}];
+const mk = (pre, fmt, tfmt, aria, o2) => (el) => { const r = PD.ok(el, ['serie']); if (!r) return;
+  PD.line(el, r[0], Object.assign({series: C3().map((s) => ({k: pre + s.k, label: s.label, c: s.c})), fmt, tfmt, aria}, o2 || {})); };
+dash.draw('ch-mat', mk('mat', PD.f.short, PD.f.int, 'Matrículas em Pedagogia por formato, 2009 a 2025'));
+dash.draw('ch-ing', mk('ing', PD.f.short, PD.f.int, 'Ingressantes em Pedagogia por formato, 2009 a 2025'));
+dash.draw('ch-conc', mk('conc', PD.f.short, PD.f.int, 'Concluintes em Pedagogia por formato, 2009 a 2025'));
+dash.draw('ch-des', mk('des', (v) => v + '%', PD.f.pct, 'Taxa de desistência anual por formato'));
+dash.draw('ch-ocup', (el) => { if (dash.params().local) { el.classList.remove('dash-skeleton'); el.replaceChildren(); const p = document.createElement('p'); p.className = 'pd-note'; p.textContent = 'Escolha "Brasil" no filtro de local para ver a ocupação de vagas.'; el.appendChild(p); return; }
+  mk('ocup', (v) => v + '%', PD.f.pct, 'Ingressantes sobre vagas por formato')(el); });
+dash.draw('ch-p25', mk('p25_', (v) => v + '%', PD.f.pct, 'Percentual de ingressantes com 25 anos ou mais', {max: 100}));
+dash.draw('ch-pct', (el) => { const r = PD.ok(el, ['serie']); if (!r) return;
+  PD.line(el, r[0], {series: [{k: 'pctead', label: 'EaD', c: PD.col(1)}], fmt: (v) => v + '%', tfmt: PD.f.pct, max: 100, aria: 'Participação da EaD nas matrículas de Pedagogia'}); });
+dash.draw('ch-nmun', (el) => { const r = PD.ok(el, ['nmunserie']); if (!r) return;
+  PD.line(el, r[0], {series: C3().map((s) => ({k: 'n' + s.k, label: s.label, c: s.c})), fmt: PD.f.dec, tfmt: PD.f.int, aria: 'Municípios com matrícula em Pedagogia por formato'}); });
+
+/* mapa de território */
+dash.draw('map-uf', (el) => {
+  const r = PD.ok(el, ['geo', 'ufs', 'munsel']); if (!r) return; const [geo, ufs, mun] = r;
+  const p = dash.params(); const met = p.metric || 'mat'; const cam = p.camada || 'uf';
+  const {svg, path, proj, fc} = PD.mapBase(el, geo, 'Mapa do Brasil com o indicador por ' + (cam === 'uf' ? 'UF' : 'município'));
+  const U = {}; ufs.forEach((u) => { U[u.uf] = u; }); const mx = d3.max(ufs, (u) => u[met]) || 1; const tip = PD.tip(el);
+  const c = PD.col(1);
+  svg.append('g').selectAll('path').data(fc.features).join('path').attr('d', path)
+    .style('fill', (f) => { if (cam !== 'uf') return 'var(--color-bg)'; const v = (U[f.properties.uf] || {})[met]; return v == null || v <= 0 ? 'var(--color-bg)' : `color-mix(in srgb, ${c} ${Math.round(12 + 88 * v / mx)}%, var(--color-panel))`; })
+    .style('stroke', 'var(--color-border-line)').style('stroke-width', 0.8)
+    .style('opacity', (f) => PD.inLocal(f.properties.uf, p.local) ? 1 : 0.35)
+    .on('pointermove', (ev, f) => { if (cam !== 'uf') return; const u = U[f.properties.uf] || {}; const [x, y] = d3.pointer(ev, el);
+      tip.show([[[f.properties.nome || f.properties.uf, true]], [['Matrículas: '], [PD.f.int(u.mat), true]], [['Ingressantes: '], [PD.f.int(u.ing), true]], [['Concluintes: '], [PD.f.int(u.conc), true]], [['Desistência: '], [PD.f.pct(u.des), true]], [['IES: '], [PD.f.int(u.nies), true]]], x, y); })
+    .on('pointerleave', () => tip.hide());
+  if (cam === 'mun') {
+    const k = met === 'des' ? 'mat' : met; const mm = d3.max(mun, (d) => d[k]) || 1; const rs = d3.scaleSqrt().domain([0, mm]).range([0, 22]);
+    svg.append('g').selectAll('circle').data(mun.filter((d) => d[k] > 0).slice().sort((a, b) => b[k] - a[k])).join('circle')
+      .attr('cx', (d) => proj([d.lon, d.lat])[0]).attr('cy', (d) => proj([d.lon, d.lat])[1]).attr('r', (d) => Math.max(1.2, rs(d[k])))
+      .style('fill', c).style('fill-opacity', 0.45).style('stroke', c).style('stroke-width', 0.5)
+      .on('pointermove', (ev, d) => { const [x, y] = d3.pointer(ev, el); tip.show([[[d.nome + ' (' + d.uf + ')', true]], [['Matrículas: '], [PD.f.int(d.mat), true]], [['Ingressantes: '], [PD.f.int(d.ing), true]], [['Concluintes: '], [PD.f.int(d.conc), true]]], x, y); })
+      .on('pointerleave', () => tip.hide());
+  }
+});
+dash.draw('tb-uf', (tb) => { const d = dash.data('ufs'); tb.replaceChildren(); if (d.status !== 'ok') return;
+  d.data.forEach((u) => { const tr = document.createElement('tr'); [u.uf, PD.f.int(u.mat), PD.f.int(u.ing), PD.f.int(u.conc), PD.f.pct(u.des), PD.f.int(u.nies)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); tb.appendChild(tr); }); });
+dash.draw('bars-mun', (el) => { const r = PD.ok(el, ['munsel']); if (!r) return; const met = dash.params().metric || 'mat'; const k = met === 'des' ? 'mat' : met;
+  const rows = r[0].slice().sort((a, b) => b[k] - a[k]).slice(0, 15).map((d) => Object.assign({lab: d.nome + ' (' + d.uf + ')'}, d));
+  if (!rows.length) { PD.fail(el, 'empty'); return; }
+  PD.bars(el, rows, {label: 'lab', v: k, c: PD.col(1), fmt: (d) => PD.f.int(d[k])}); });
+
+/* instituições */
+dash.draw('bars-grupos', (el) => { const r = PD.ok(el, ['grupos']); if (!r) return; if (!r[0].length) { PD.fail(el, 'empty'); return; }
+  PD.bars(el, r[0], {label: 'grupo', v: 'mat', c: PD.col(1), fmt: (d) => PD.f.int(d.mat) + ' · ' + PD.f.pct(d.share)}); });
+dash.draw('ch-cr', (el) => { const r = PD.ok(el, ['conc']); if (!r) return; if (!r[0].length) { PD.fail(el, 'empty'); return; }
+  PD.line(el, r[0], {series: [{k: 'cr4', label: 'CR4', c: PD.col(0)}, {k: 'cr8', label: 'CR8', c: PD.col(1)}], fmt: (v) => v + '%', tfmt: PD.f.pct, max: 100, aria: 'Concentração CR4 e CR8 por ano'}); });
+dash.draw('hhi', (el) => { const d = dash.data('conc'); const y = Number(dash.params().ano) || 2025;
+  if (d.status !== 'ok') { el.textContent = '—'; return; } const i = d.data.findIndex((r) => r.ano === y);
+  el.dataset.row = String(i); el.textContent = i < 0 ? '—' : PD.f.int(d.data[i].hhi); });
+dash.draw('tb-ies', (tb) => { const d = dash.data('iestab'); tb.replaceChildren(); if (d.status !== 'ok') return;
+  d.data.forEach((u) => { const tr = document.createElement('tr'); tr.dataset.key = String(u.ies);
+    [[u.nome, 1], [u.uf], [u.grupo, 1], [u.tipo, 1], [PD.f.int(u.mat)], [PD.f.pct(u.share)], [PD.f.int(u.ing)], [PD.f.pct(u.des)], [PD.f.int(u.nmun)]].forEach(([v, t]) => { const td = document.createElement('td'); if (t) { td.className = 'tx'; td.title = v || ''; } td.textContent = v || '—'; tr.appendChild(td); }); tb.appendChild(tr); }); });
+
+/* cenário 2026 */
+dash.draw('bars-traj', (el) => { const r = PD.ok(el, ['destres']); if (!r) return;
+  PD.bars(el, r[0], {label: 'rotulo', v: 'pct_of', max: 100, c: (d) => PD.DESTC[d.destino](), fmt: (d) => PD.f.int(d.nof) + ' · ' + PD.f.pct(d.pct_mat) + ' das matr.'}); });
+dash.draw('bars-trajtipo', (el) => { const r = PD.ok(el, ['desttipo']); if (!r) return;
+  PD.bars(el, r[0].filter((d) => d.n > 0).map((d) => Object.assign({lab: d.tipo + ' (' + PD.f.int(d.n) + ')'}, d)), {label: 'lab', max: 100,
+    stack: ['o1', 'o2', 'o3', 'o4', 'o5', 'o6'].map((k) => ({k, c: PD.DESTC[k.toUpperCase()]()})),
+    fmt: (d) => 'O1+O2 ' + PD.f.pct(d.o1 + d.o2)}); });
+dash.draw('bars-cen26', (el) => { const r = PD.ok(el, ['cen26']); if (!r) return;
+  PD.bars(el, r[0], {label: 'situacao', v: 'nmun', c: (d) => PD.SITC[d.situacao](), fmt: (d) => PD.f.int(d.nmun) + ' · ' + PD.f.short(d.mat_ead25) + ' matr.'}); });
+dash.draw('map-26', (el) => {
+  const r = PD.ok(el, ['geo', 'mun26']); if (!r) return; const [geo, mun] = r; const p = dash.params(); const sk = PD.sk(p); const ini = p.semiini === 'ini';
+  const {svg, path, proj, fc} = PD.mapBase(el, geo, 'Mapa dos municípios com Pedagogia EaD em 2025 segundo a situação da oferta em 2026');
+  svg.append('g').selectAll('path').data(fc.features).join('path').attr('d', path).style('fill', 'var(--color-bg)').style('stroke', 'var(--color-border-line)').style('stroke-width', 0.8)
+    .style('opacity', (f) => PD.inLocal(f.properties.uf, p.local) ? 1 : 0.35);
+  const rows = mun.filter((d) => +d.mat_ead25 > 0 && PD.inLocal(d.uf, p.local)); const rs = d3.scaleSqrt().domain([0, d3.max(rows, (d) => +d.mat_ead25) || 1]).range([1.5, 16]);
+  const order = {'Sem oferta ativa em 2026': 3, 'Só presencial': 2, 'Só semipresencial': 1, 'Semipresencial e presencial': 0};
+  const tip = PD.tip(el);
+  svg.append('g').selectAll('circle').data(rows.sort((a, b) => (order[a[sk]] - order[b[sk]]) || (+b.mat_ead25 - +a.mat_ead25))).join('circle')
+    .attr('cx', (d) => proj([+d.lon, +d.lat])[0]).attr('cy', (d) => proj([+d.lon, +d.lat])[1]).attr('r', (d) => rs(+d.mat_ead25))
+    .style('fill', (d) => (PD.SITC[d[sk]] || (() => 'var(--cds-chart-muted)'))()).style('fill-opacity', 0.6)
+    .on('pointermove', (ev, d) => { const [x, y] = d3.pointer(ev, el); tip.show([[[d.nome + ' (' + d.uf + ')', true]], [[d[sk]]], [['Matrículas EaD 2025: '], [PD.f.int(+d.mat_ead25), true]], [['IES semipresenciais 2026: '], [PD.f.int(+(ini ? d.semi_ini : d.semi)), true]], [['IES presenciais 2026: '], [PD.f.int(+d.pres), true]]], x, y); })
+    .on('pointerleave', () => tip.hide());
+});
+dash.draw('ch-scatter', (el) => {
+  const r = PD.ok(el, ['traj']); if (!r) return; const p = dash.params(); const sp = p.semiini === 'ini' ? 'semi_polos_ini' : 'semi_polos'; const om = p.semiini === 'ini' ? 'of_mant_ini' : 'of_mant'; const rows = r[0].filter((d) => (!p.tipo || d.tipo === p.tipo) && +d.n_of25 > 0);
+  el.replaceChildren(); const W = Math.max(280, el.clientWidth), H = 380, m = {t: 10, r: 14, b: 34, l: 44};
+  const mx = Math.max(d3.max(rows, (d) => +d.n_of25) || 1, d3.max(rows, (d) => +d[sp]) || 1);
+  const x = d3.scaleSymlog().domain([0, mx]).range([m.l, W - m.r]); const y = d3.scaleSymlog().domain([0, mx]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Dispersão de polos EaD 2025 contra polos semipresenciais 2026 por IES');
+  const tk = [0, 1, 10, 100, 1000, 10000].filter((t) => t <= mx);
+  svg.append('g').selectAll('line').data(tk).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(tk).join('text').attr('class', 'pd-tick').attr('x', m.l - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text(PD.f.int);
+  svg.append('g').selectAll('text').data(tk).join('text').attr('class', 'pd-tick').attr('x', x).attr('y', H - m.b + 16).attr('text-anchor', 'middle').text(PD.f.int);
+  svg.append('text').attr('class', 'pd-tick').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('polos EaD 2025');
+  svg.append('line').attr('x1', x(0)).attr('y1', y(0)).attr('x2', x(mx)).attr('y2', y(mx)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
+  const tip = PD.tip(el);
+  svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (d) => x(+d.n_of25)).attr('cy', (d) => y(+d[sp])).attr('r', 3.5)
+    .style('fill', (d) => (PD.TRAJC[d.traj] || (() => 'var(--cds-chart-muted)'))()).style('fill-opacity', 0.7)
+    .on('pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); tip.show([[[d.sigla ? d.sigla + ' · ' + d.nome : d.nome, true]], [['Grupo: '], [d.grupo]], [['Trajetória: '], [d.traj, true]], [['Polos EaD 2025: '], [PD.f.int(+d.n_of25), true]], [['Polos semipresenciais 2026: '], [PD.f.int(+d[sp]), true]], [['Ofertas com substituta: '], [PD.f.int(+d[om]), true]], [['Matrículas EaD 2025: '], [PD.f.int(+d.mat_ead25), true]]], px, py); })
+    .on('pointerleave', () => tip.hide());
+});
+dash.draw('tb-oferta', (tb) => { const d = dash.data('oferta'); tb.replaceChildren(); if (d.status !== 'ok') return;
+  d.data.forEach((u) => { const tr = document.createElement('tr'); tr.dataset.key = [u.fonte, u.mod, u.sit, u.rede].map(encodeURIComponent).join(',');
+    [[u.fonte], [PD.MODN[+u.mod], 1], [u.sit, 1], [u.rede, 1], [PD.f.int(+u.cursos)]].forEach(([v, t]) => { const td = document.createElement('td'); if (t) td.className = 'tx'; td.textContent = v; tr.appendChild(td); }); tb.appendChild(tr); }); });
+
+/* ---------- controles ---------- */
+document.querySelectorAll('[data-sw]').forEach((e) => { e.style.background = PD.col(Number(e.dataset.sw)); });
+const syncCtl = () => { const p = dash.params(); document.querySelectorAll('select[data-param]').forEach((s) => { if (document.activeElement === s) return; const v = p[s.dataset.param]; if (v != null) s.value = String(v); }); };
+document.querySelectorAll('select[data-param]').forEach((s) => { s.addEventListener('change', () => { dash.setParams({[s.dataset.param]: s.dataset.num ? Number(s.value) : s.value}); }); });
+syncCtl(); dash.onData(syncCtl);
+
+const tabs = () => document.querySelectorAll('.pd-tab');
+const openTab = (id) => { let found = false; tabs().forEach((b) => { const on = b.dataset.tab === id; if (on) found = true; b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  if (!found) return; document.querySelectorAll('.pd-sec').forEach((s) => { s.hidden = s.id !== id; }); dash.setLink(id); };
+tabs().forEach((b) => b.addEventListener('click', () => openTab(b.dataset.tab)));
+const h = (location.hash || '').slice(1); if (h) openTab(h);
+let wasHidden = [];
+window.addEventListener('beforeprint', () => { wasHidden = []; document.querySelectorAll('.pd-sec').forEach((s) => { if (s.hidden) { wasHidden.push(s); s.hidden = false; } }); });
+window.addEventListener('afterprint', () => { wasHidden.forEach((s) => { s.hidden = true; }); wasHidden = []; });
+
+dash._render();
+</script>
+</body>
+</html>
