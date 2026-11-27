@@ -79,7 +79,7 @@ window.dash = (() => {
 })();
 '''
 import json
-PARAMS = {"ano": 2025, "local": "", "rede": "", "modmap": "0", "metric": "mat", "camada": "uf", "modg": "2", "tipo": "", "semiini": ""}
+PARAMS = {"ano": 2025, "local": "", "rede": "", "modmap": "0", "metric": "mat", "camada": "uf", "modg": "2", "tipo": "", "semiini": "ini"}
 SHIM = SHIM.replace('%FILES%', json.dumps(FILES)).replace('%PARAMS%', json.dumps(PARAMS))
 
 html = f'''<!doctype html>

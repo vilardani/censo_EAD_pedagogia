@@ -267,10 +267,10 @@ background-image:linear-gradient(45deg,transparent 50%,var(--color-fg-muted) 50%
         <select class="dash-select" id="f-tipo" data-param="tipo"><option value="">Todos</option><option>A. Plataformas capilarizadas</option><option>B. Diversificadas locais</option><option>C. Dependentes locais</option><option>D. Monoprodutoras EaD</option><option>E. Sem tipologia (fora da base 2024)</option></select>
       </label>
       <label for="f-semiini">Semipresencial considerado (e-MEC)
-        <select class="dash-select" id="f-semiini" data-param="semiini"><option value="">Todos os cursos em atividade</option><option value="ini">Só com data de início preenchida</option></select>
+        <select class="dash-select" id="f-semiini" data-param="semiini"><option value="ini">Só com data de início preenchida (padrão)</option><option value="">Todos os cursos em atividade, inclusive não iniciados</option></select>
       </label>
     </div>
-    <p class="pd-note">Sem o Censo 2026 não há ingressantes nem matrículas semipresenciais de 2026: esta aba mostra só a situação das ofertas no e-MEC. Os números de semipresencial de 2025 vêm do Censo 2025.</p>
+    <p class="pd-note">Sem o Censo 2026 não há ingressantes nem matrículas semipresenciais de 2026: esta aba mostra só a situação das ofertas no e-MEC. Por padrão, conta como oferta semipresencial apenas o polo com data de início de funcionamento preenchida. Os números de semipresencial de 2025 vêm do Censo 2025.</p>
     <div class="pd-grid">
       <div class="pd-card" id="card-traj">
         <h2>Destino das ofertas EaD de 2025</h2>
@@ -342,7 +342,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--color-fg-muted) 50%
 <script>
 window.dash = (() => {
   const FILES = {"nacional": "nacional.csv", "iesuf": "ies_uf.csv", "munof": "municipios_oferta.csv", "ies": "ies.csv", "muncoord": "municipios_coord.csv", "traj": "trajetorias_2026.csv", "mun26": "municipios_2026.csv", "oferta": "oferta_cursos.csv", "ofertas": "ofertas_2026.csv", "geo": "uf_geo.json", "ufmun": "uf_municipios.csv"};
-  const store = {}, calcs = {}, draws = [], hooks = []; let ver = 0; let params = {"ano": 2025, "local": "", "rede": "", "modmap": "0", "metric": "mat", "camada": "uf", "modg": "2", "tipo": "", "semiini": ""};
+  const store = {}, calcs = {}, draws = [], hooks = []; let ver = 0; let params = {"ano": 2025, "local": "", "rede": "", "modmap": "0", "metric": "mat", "camada": "uf", "modg": "2", "tipo": "", "semiini": "ini"};
   const cache = {};
   const conv = (rows) => rows;
   Object.entries(FILES).forEach(([id, f]) => { store[id] = {status: 'loading', data: []};
@@ -371,7 +371,7 @@ window.dash = (() => {
     data, calc: (id, c) => { calcs[id] = c; }, loader: () => {},
     draw: (name, fn) => { if (fn) draws.push([name, typeof fn === 'function' ? fn : (el) => fn.update(el, fn.mount && fn.mount(el))]); else render(); },
     onData: (fn) => { hooks.push(fn); }, params: () => Object.assign({}, params),
-    setParams: (o) => { params = Object.assign({}, params, o); render(); }, resetParams: () => { params = {"ano": 2025, "local": "", "rede": "", "modmap": "0", "metric": "mat", "camada": "uf", "modg": "2", "tipo": "", "semiini": ""}; render(); },
+    setParams: (o) => { params = Object.assign({}, params, o); render(); }, resetParams: () => { params = {"ano": 2025, "local": "", "rede": "", "modmap": "0", "metric": "mat", "camada": "uf", "modg": "2", "tipo": "", "semiini": "ini"}; render(); },
     setLink: (id) => { try { history.replaceState(null, '', '#' + id); } catch (e) {} render(); }, refresh: () => {},
     _render: render
   };

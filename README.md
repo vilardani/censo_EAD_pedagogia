@@ -39,6 +39,7 @@ Filtros: ano, região/UF, rede (pública, privada com e sem fins lucrativos), fo
   - O4: outra IES do mesmo grupo econômico no município
   - O5: encerrada no local, com a IES mantendo Pedagogia em outros lugares
   - O6: a IES saiu da Pedagogia
+- Por padrão, uma oferta semipresencial de 2026 só conta se o polo tem **data de início de funcionamento** preenchida no e-MEC, já que ainda não há registro de matrícula. O painel permite incluir também os cursos em atividade ainda não iniciados.
 - Ainda **não há Censo 2026**. O semipresencial de 2026 aparece só como situação de oferta no e-MEC, sem ingressantes ou matrículas.
 
 ## Estrutura
